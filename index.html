@@ -5,10 +5,10 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <meta name="description" content="Gatien Ricotier — CTO · Building AI tools for medical laboratories · PhD in History of Mathematics. Based in Strasbourg, France.">
+    <meta name="author" content="Gatien Ricotier">
 
-    <title>Gatien</title>
+    <title>Gatien Ricotier</title>
 
     <!-- Bootstrap core CSS -->
     <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -25,6 +25,38 @@
 
     <!-- Des liens que j'ajoute pour avoir des icones de liste sympathiques d'après https://www.w3schools.com/icons/fontawesome_icons_webapp.asp -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+      /* ===== Custom visual improvements ===== */
+
+      /* --- Thesis button --- */
+      .btn-thesis {
+        display: inline-block;
+        margin-top: 0.5rem;
+        padding: 0.4rem 1rem;
+        background: #BD5D38;
+        color: #fff !important;
+        border-radius: 3px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        transition: background 0.2s ease, transform 0.2s ease;
+        text-decoration: none !important;
+      }
+      .btn-thesis:hover {
+        background: #a44e2d;
+        transform: translateY(-1px);
+        color: #fff !important;
+      }
+
+      /* --- Footer note --- */
+      .last-update {
+        font-size: 0.8rem;
+        color: #adb5bd;
+        margin-top: 2rem;
+      }
+    </style>
 
   </head>
 
@@ -49,6 +81,9 @@
             <a class="nav-link js-scroll-trigger" href="#data">Data science</a>
           </li>
           <li class="nav-item">
+            <a class="nav-link js-scroll-trigger" href="#innovation">Health Innovation</a>
+          </li>
+          <li class="nav-item">
             <a class="nav-link js-scroll-trigger" href="#these">History of Mathematics</a>
           </li>
           <li class="nav-item">
@@ -65,19 +100,27 @@
           <h1 class="mb-0">Gatien
             <span class="text-primary"> Ricotier</span>
           </h1>
-            <p class="subheading mb-0"> Data scientist / researcher in history of mathematics </p>
+            <p class="subheading mb-0"> CTO · Building AI tools for medical laboratories · Researcher in history of mathematics </p>
             <p class="mb-0">
                 Strasbourg, France </p>
           <div class="subheading mb-5">
-            <a href="mailto:gatien(at)gatienr.com">gatien(at)gatienr.com</a>
+  <a href="mailto:gatien(at)gatienr.com">gatien(at)gatienr.com</a>
+  &nbsp;·&nbsp;
+            <a href="https://www.linkedin.com/in/gatien-ricotier-4468771b8/" target="_blank" rel="noopener">
+              <i class="fa fa-linkedin-square"></i> LinkedIn
+            </a>
           </div>
-          <p class="mb-5">I am a data scientist at the medical laboratory <a href="https://b2a.fr/">B2A</a>, 
-            a researcher in history of mathematics, and an enjoyer of data and beautiful analysis and applications.  </p> 
+          <p class="mb-5">I am the CTO at <a href="https://b2a-innovation.com/">B2A Innovation</a>, the R&amp;D subsidiary of the medical laboratory group <a href="https://b2a.fr/">B2A</a>, and a researcher in history of mathematics. Two activities that look distant — until you notice they share the same core question: <em>how is knowledge constructed, validated, and spread?</em></p>
 
-          <p> My main interests are - obviously - in data, mathematics, and history (mostly from the end of WWI), but more generally in open collaboration,
-             artificial intelligence, and web3. Feel free to send me an email for any discussion, feedback, or ideas. </p> 
+          <p>In the lab, I build machine learning tools for medical diagnosis, design health data infrastructure, and co-develop digital health projects at events like <a href="https://hackinghealth.camp/">Hacking Health Camp</a>. In archives, I study how Bourbaki collectively rewrote the standards of mathematics — one of the most ambitious knowledge-construction projects of the 20th century. Both sides sharpen the other: the historian's eye for how communities build consensus is useful when pushing a new algorithm into clinical practice; the data scientist's instinct for patterns is useful when navigating decades of handwritten notebooks.</p>
 
-	    <p> I have not, of course, created this web page whithout any help. Thanks to <a href="http://davidmiller.io/2017/12/06/hello-world.html">David Miller</a> for sharing his <a href="https://startbootstrap.com/">templates</a> under the <a href="https://opensource.org/licenses/MIT">Open Source MIT license</a>.</p>
+          <p>Feel free to reach out for any discussion, feedback, or collaboration.</p> 
+
+          <p class="last-update">I have not, of course, created this web page without any help. Thanks to <a href="http://davidmiller.io/2017/12/06/hello-world.html">David Miller</a> for sharing his <a href="https://startbootstrap.com/">templates</a> under the <a href="https://opensource.org/licenses/MIT">Open Source MIT license</a>.</p>
+
+          <p class="last-update">Last update: April 2026.</p>
+        </div>
+      </section>
 
 
 
@@ -85,9 +128,6 @@
 		</p> <a href="https://www.activism.net/cypherpunk/manifesto.html">"Cypherpunks write code. We know that someone has to write software to defend privacy, and since we can't get privacy unless we all do, we're going to write it. We publish our code so that our fellow Cypherpunks may practice and play with it. Our code is free for all to use, worldwide. We don't much care if you don't approve of the software we write. We know that software can't be destroyed and that a widely dispersed system can't be shut down."</a> Eric Hughes, 1993. </p>
 -->
 
-</p> Last update : April 2024.</p>
-        </div>
-      </section>
 
 
 
@@ -107,38 +147,63 @@
           
 
 
-	          <div class="resume-item d-flex flex-column flex-md-row mb-5">
+          <div class="resume-item d-flex flex-column flex-md-row mb-5">
             <div class="resume-content mr-auto">
-              <h3 class="mb-0">Using available data</h3>
-              <div class="subheading mb-3"> Make sense of things </div>
-              <p> Whether it's at my at my work at B2A or with any other kind of data available 
-                (such as public repositories and databases, forums, blockchains, or historical archives), there  is
-                plenty of data awaiting to be taken care of. We know that someone has to handle them to make
-                insightful discoveries, and since we can't improve the world we live in unless we all do, I'm making sense of them.
-                This involves improving early diagnosis of pathologies, spending weeks in unused archives,
-		      easing blood sample measurement, or finding the right
-                tax to prevent bot spamming.
-	</p>
+              <h3 class="mb-0">Making sense of data</h3>
+              <div class="subheading mb-3">From raw signals to clinical insight</div>
+              <p>At <a href="https://b2a-innovation.com/">B2A Innovation</a>, data is never an end in itself — it is the material from which better diagnostics are carved. I build machine learning pipelines on laboratory data (serum protein electrophoresis, bacteriology, hematology), design health data infrastructure, and navigate the regulatory constraints that turn a promising algorithm into a validated medical device. The same instinct — finding signal in noise, tracing the logic behind a pattern — also drives my work in historical archives, where the data is handwritten and the "database" has not been indexed for a century.</p>
             </div>
           </div>
 
-
-
-
-	          <div class="resume-item d-flex flex-column flex-md-row mb-5">
+          <div class="resume-item d-flex flex-column flex-md-row mb-5">
             <div class="resume-content mr-auto">
-              <h3 class="mb-0"> Building useful tools</h3>
-              <div class="subheading mb-3">Making data understandable </div>
-              <p>Mastering the fundamentals of data cleaning, exploration, and synthesis is only one aspect of my job.
-                What truly drives me is uncovering meaningful insights and crafting compelling presentations.
-                Creating dynamic data visualizations, interactive dashboards, or developing chatbots for querying business data in natural language
-                sparks joy in my day-to-day life.
-                
-              </p>
+              <h3 class="mb-0">Building tools that change practice</h3>
+              <div class="subheading mb-3">From proof of concept to deployment</div>
+              <p>A result that stays in a notebook changes nothing. What matters is whether the tool reaches the person who needs it — the clinician, the patient, the researcher. This means interactive dashboards, validated software, and products developed collaboratively with the people who will use them. It also means understanding how knowledge becomes practice, which is precisely what the history of mathematics teaches: Bourbaki did not just prove theorems, they redesigned how an entire discipline was taught and transmitted. That tension between innovation and institutionalization is one I navigate every day.</p>
             </div>
           </div>
         </div>
 
+      </section>
+
+
+      <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="innovation">
+        <div class="my-auto">
+          <h2 class="mb-5">Health Innovation</h2>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-5">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0"><a href="https://b2a-innovation.com/">B2A Innovation</a></h3>
+              <div class="subheading mb-3">R&amp;D subsidiary of B2A — Medical biology at the crossroads of data science — <span class="text-primary">CTO</span></div>
+              <p>B2A Innovation was founded by young biologists from B2A and reinforced by expertise in applied mathematics. The team covers the full value chain: laboratory optimization, scientific and technical expertise, sample and data valorization through a certified biobank, and clinical research. My role spans machine learning for diagnostic algorithms (including serum protein electrophoresis classification), health data infrastructure, and the regulatory pathway (IVDR) for medical AI devices.</p>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-5">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0"><a href="https://www.synthesante.com/">SynthéSanté</a></h3>
+              <div class="subheading mb-3">Personalized medical intelligence newsletter — <span class="text-primary">Hacking Health Camp 2025</span></div>
+              <p>SynthéSanté delivers a curated, personalized medical watch directly by email. Users describe their professional context in plain language; the service synthesizes the relevant scientific publications and health news at the frequency they choose. The proof of concept was developed at Hacking Health Camp 2025.</p>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-5">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">NutriSuivi</h3>
+              <div class="subheading mb-3">Photo-based nutritional tracking for chronic disease patients — <span class="text-primary">Hacking Health Camp 2025</span></div>
+              <p>NutriSuivi is a mobile application for nutritional follow-up based on meal photography, designed for patients with chronic kidney disease or those managed for cardiovascular risk. Patients photograph their meals; the app estimates nutritional intake and facilitates communication with their healthcare team. The proof of concept was developed at Hacking Health Camp 2025.</p>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-5">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">S'installer en Santé</h3>
+              <div class="subheading mb-3">Healthcare professional settlement platform — <span class="text-primary">🏆 Prix du Syndicat des Médecins Libéraux &amp; Prix French Tech Est — Hacking Health Camp 2026</span></div>
+              <p>S'installer en Santé is a job listing and matchmaking platform for healthcare professionals, designed specifically to address medical desertification. Unlike generic job boards, it factors in the personal, professional, and demographic constraints of both practitioners and territories — helping match the right professional with the communities that genuinely need them. The project received two awards at Hacking Health Camp 2026: the Prix du Syndicat des Médecins Libéraux and the Prix de la French Tech Est.</p>
+            </div>
+          </div>
+
+        </div>
       </section>
 
 
@@ -155,23 +220,18 @@
          </div>
       </div>	
 
-	<div class="resume-item d-flex flex-column flex-md-row mb-5">
-             <div class="resume-content mr-auto">
-          <p> During a winter school in mathematics in 2016, I discovered I'm more interested in how common knowledge is constructed and spread, than finding actual theorems. Since then, I have
-            completed a PhD in history of mathematics on the collective Bourbaki and I keep working on related topics. 
-          </p>
-        	</div>
-       </div>	
-
-       <div class="resume-item d-flex flex-column flex-md-row mb-5">
+      <div class="resume-item d-flex flex-column flex-md-row mb-5">
         <div class="resume-content mr-auto">
-          <h3 class="mb-0"> Open collaboration</h3>
-          <div class="subheading mb-3">Motivations and incentives for creating and sharing common goods </div>
-          <p> Bourbaki is an example of an open collaboration project among most recent ones such as mailing lists and forums, open source software development,
-            Wikipedia, math/stack overflow, and so on. My main interests are the motivations and incentives for open collaboration,
-            the profiles and activities of the members of such communities, the impact of societal and scientific evolution or crisis on their development, and,
-            the other way around, the impact of these contributions outside their communities.
-          </p>
+          <p>During a winter school in mathematics in 2016, I realised I was more interested in <em>how</em> mathematical knowledge is constructed and spread than in proving new theorems. That question led me to Bourbaki — a collective that spent decades rewriting the foundations of mathematics and, in doing so, became one of the most striking examples of open collaboration in the history of science. I completed a PhD on this collective at the University of Strasbourg and have kept working on related questions since.</p>
+          <p>The parallel with my data work is not coincidental. Building a validated diagnostic algorithm in a medical laboratory is, structurally, not so different from building a shared mathematical treatise: you need to agree on definitions, manage disagreement inside a team, convince an external community, and navigate the gap between what is technically elegant and what is institutionally acceptable. The historian's perspective makes the data scientist more lucid about what "validation" actually means.</p>
+        </div>
+      </div>
+
+      <div class="resume-item d-flex flex-column flex-md-row mb-5">
+        <div class="resume-content mr-auto">
+          <h3 class="mb-0">Open collaboration, then and now</h3>
+          <div class="subheading mb-3">From Bourbaki to open source — the same question, different materials</div>
+          <p>Bourbaki, mailing lists, Wikipedia, open source software, Stack Overflow, Hacking Health hackathons — all are attempts to produce shared knowledge under collective authorship. My research focuses on what drives people to contribute, how communities absorb or resist external pressures, and what happens when a collaborative project becomes a standard. The health innovation projects I contribute to are, in this sense, living case studies of the same dynamics I study in archives.</p>
         </div>
       </div>
 
@@ -179,7 +239,7 @@
         <div class="resume-content mr-auto">
                   <h3 class="mb-3">Henri Cartan's drafts</h3>
                   <p> Henri Cartan's children gave their father's drafts, mainly notebooks, at IRMA's library in 2009. 
-                    Michèle Audin ordered them in 2014 and made an inventory which is available <a href="https://irma.math.unistra.fr/bib/inventaire_cartan.html">here</a>. 
+Michèle Audin ordered them in 2014 and made an inventory which is available <a href="https://irma.math.unistra.fr/bibliotheque/inventaire_cartan.html">here</a>.  
                     I took advantage of living in Strasbourg to work on these notebooks. Do not hesitate to ask for information or a few scans.</p>
                   <p>One of the main reasons for working on this archive comes from the fact that the first meetings of the Bourbaki's group have been described as a consequence of the - loads of - questions 
                     from Henri Cartan to André Weil about his calculus' teaching. The evolutions of his lessons on general mathematics, calculus or algebraic topology are quite impressive.</p>
@@ -190,7 +250,7 @@
              <div class="resume-content mr-auto">
               <h3 class="mb-3">Academic positions in France during the XXth Century</h3>
               <p>After my research in academic archives for my PhD, I do have now an interesting material to track the positions of academics in France :
-                the "Tableaux de classement du personnel enseignant et scientifique". I'm starting to extract the data in them in order to build a website for tracking the positions of individuals
+                the "Tableaux de classement du personnel enseignant et scientifique". I'm starting (yes Pierre, I will do it one day) to extract the data in them in order to build a website for tracking the positions of individuals
                 and the individuals in a specific position.
               </p>
              </div>
@@ -204,243 +264,282 @@
 
       <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="expose">
         <div class="my-auto">
-          <h2 class="mb-5">Publications in history of mathematics</h2>
+          <h2 class="mb-5">Publications &amp; talks</h2>
 
+          <p class="mb-5">The two threads of my work — understanding how knowledge is built in mathematics, and building tools that change medical practice — produce different kinds of outputs, but the same underlying question runs through all of them: how does a result become trusted? How does a community agree on what counts as valid? The items below are organized by context, not by type.</p>
+
+<h2 class="mb-4 text-primary" style="letter-spacing:.08em;text-transform:uppercase;">History of mathematics</h2>
 
           <div class="resume-item d-flex flex-column flex-md-row mb-4">
             <div class="resume-content mr-auto">
               <h3 class="mb-0">Securing an academic position in France during the interwar period: was it better back then?</h3>
+              <div>An empirical study of academic career patterns in interwar France, drawing on the <em>Tableaux de classement du personnel enseignant et scientifique</em> — the same archival data I am building toward a broader prosopographical infrastructure for.</div>
             </div>
             <div class="resume-date text-md-right">
-              <span class="text-primary">Forthecoming</span>
+              <span class="text-primary">Forthcoming</span>
             </div>
-	        </div>
+          </div>
 
           <div class="resume-item d-flex flex-column flex-md-row mb-4">
             <div class="resume-content mr-auto">
-              <h3 class="mb-0">A l'origine de Bourbaki : l'évolution de l'enseignement du calcul différentiel et intégral d'Henri Cartan entre 1931 et 1940</h3>
+              <h3 class="mb-0">A l’origine de Bourbaki : l’évolution de l’enseignement du calcul différentiel et intégral d’Henri Cartan entre 1931 et 1940</h3>
+              <div>Traces how Cartan’s decade of teaching calculus in Strasbourg, documented in his drafts at IRMA, shaped the conceptual architecture of the Bourbaki project before it had a name.</div>
             </div>
             <div class="resume-date text-md-right">
-              <span class="text-primary">Forthecoming</span>
+              <span class="text-primary">Forthcoming</span>
             </div>
-	        </div>
+          </div>
 
           <div class="resume-item d-flex flex-column flex-md-row mb-4">
             <div class="resume-content mr-auto">
-              <h3 class="mb-0">Bourbaki, ordinary singularities and a singular
-                collective</h3>
+              <h3 class="mb-0">Bourbaki, ordinary singularities and a singular collective</h3>
+              <div>Examines Bourbaki as a collective through the lens of open collaboration theory, asking what made this particular group cohere where others did not.</div>
             </div>
             <div class="resume-date text-md-right">
-              <span class="text-primary">Forthecoming</span>
+              <span class="text-primary">Forthcoming</span>
             </div>
-	        </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Maurice Fréchet — Les mathématiques et le concret</h3>
+              <div class="subheading mb-3">Institut Henri Poincaré, Paris</div>
+              <div>Contribution to the travelling exhibition on Maurice Fréchet — mathematician, statistician, and tireless advocate for mathematics in the social sciences. A figure whose career raises questions about how disciplinary boundaries are enforced, and what it costs to cross them.</div>
+              <div>
+                <a href="https://www.ihp.fr/fr/actualites-science-et-societe/maurice-frechet-les-mathematiques-et-le-concret" class="btn-thesis" target="_blank" rel="noopener"><i class="fa fa-external-link mr-1"></i> Exhibition page</a>
+              </div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">March 4 – June 30, 2026</span>
+            </div>
+          </div>
 
           <div class="resume-item d-flex flex-column flex-md-row mb-4">
             <div class="resume-content mr-auto">
               <h3 class="mb-0">Projets collectifs et personnels autour de Bourbaki dans les années 1930 à 1950</h3>
-              <div class="subheading mb-3">PhD at the University of Strasbourg under the supervision of Norbert Schappacher</div>
-            <div><a href="https://theses.hal.science/tel-03434735v2">Full text</a></div>
+              <div class="subheading mb-3">PhD — University of Strasbourg, supervised by Norbert Schappacher</div>
+              <div>A study of Bourbaki as an open collaboration project: who participated, under what incentives, and how the collective managed the tension between shared ambition and individual career.</div>
+              <div>
+                <a href="https://theses.hal.science/tel-03434735v2" class="btn-thesis" target="_blank" rel="noopener"><i class="fa fa-file-text-o mr-1"></i> Full text</a>
+              </div>
             </div>
             <div class="resume-date text-md-right">
               <span class="text-primary">December 2021</span>
             </div>
-	        </div>
+          </div>
 
           <div class="resume-item d-flex flex-column flex-md-row mb-4">
             <div class="resume-content mr-auto">
-              <h3 class="mb-0">Jean Leray et Bourbaki : exemple d’une lutte
-                de pouvoir sur fond d’avancement de
-                carrière à la fin des années 1930</h3>
-              <div class="subheading mb-3">La Gazette des Mathématiciens, Société Mathématique de France, pp. 23-38</div>
-            <div><a href="https://smf.emath.fr/system/files/filepdf/G167-BD.pdf">Full text</a></div>
+              <h3 class="mb-0">Jean Leray et Bourbaki : exemple d’une lutte de pouvoir sur fond d’avancement de carrière à la fin des années 1930</h3>
+              <div class="subheading mb-3">La Gazette des Mathématiciens, Société Mathématique de France, pp. 23-38</div>
+              <div>A case study in how scientific communities police their own boundaries: the episode between Leray and Bourbaki as a window into the politics of mathematical prestige in interwar France.</div>
+              <div>
+                <a href="https://smf.emath.fr/system/files/filepdf/G167-BD.pdf" class="btn-thesis" target="_blank" rel="noopener"><i class="fa fa-file-text-o mr-1"></i> Full text</a>
+              </div>
             </div>
             <div class="resume-date text-md-right">
               <span class="text-primary">January 2021</span>
             </div>
-	        </div>
-
-        <h2 class="mb-5">Contributions with B2A</h2>
-
-        <div class="resume-item d-flex flex-column flex-md-row mb-4">
-          <div class="resume-content mr-auto">
-            <h3 class="mb-0">Correction de la kaliémie en fonction de la température et du délai pré-analytique</h3>
-            <div class="subheading mb-3">BIOMED-J, Palais des Congrès, Paris, France</div>
-            <div>E-poster presented by Pierre Filhine-Tresarrieu with the scientific contribution of Pierre-Adrien Bihl, Alexandre Saula and Gatien Ricotier</div>
           </div>
-          <div class="resume-date text-md-right">
-            <span class="text-primary">May 23-24, 2024</span>
-          </div>
-        </div>
 
-        <div class="resume-item d-flex flex-column flex-md-row mb-4">
-          <div class="resume-content mr-auto">
-            <h3 class="mb-0">Etude de la prédictibilité de la
-              résistance des Enterobacterales aux quinolones en fonction de la CMI de l’ofloxacine</h3>
-            <div class="subheading mb-3">Société Française de Microbiologie, Couvent des Jacobins, Rennes, France</div>
-            <div>Poster presented by Frédéric Ehretsmann with the scientific contribution of Pierre-Adrien Bihl, Pierre Filhine-Tresarrieu, Alexandre Saula and Gatien Ricotier</div>
-          </div>
-          <div class="resume-date text-md-right">
-            <span class="text-primary">October 4-6, 2023</span>
-          </div>
-        </div>
+<h2 class="mb-4 text-primary" style="letter-spacing:.08em;text-transform:uppercase;">Medical biology &amp; data science</h2>
 
-        <div class="resume-item d-flex flex-column flex-md-row mb-4">
-          <div class="resume-content mr-auto">
-            <h3 class="mb-0">Hépatite E : plus-value du biologiste dans une pathologie sous diagnostiquée</h3>
-            <div class="subheading mb-3">BIOMED-J, Palais des Congrès, Paris, France</div>
-            <div>Talk by Pierre-Adrien Bihl with the scientific contribution of Pierre Filhine-Tresarrieu, Alexandre Saula and Gatien Ricotier</div>
-          </div>
-          <div class="resume-date text-md-right">
-            <span class="text-primary">March 9-10, 2023</span>
-          </div>
-        </div>
+          <p class="mb-4">The same question that runs through the history work — how does a result become a standard? — is live here too. Each of these contributions is a step toward making a piece of analysis usable, reproducible, and trusted in clinical practice.</p>
 
-        <div class="resume-item d-flex flex-column flex-md-row mb-4">
-          <div class="resume-content mr-auto">
-            <h3 class="mb-0">Etude de la cinétique de la propagation des variants du COVID-19</h3>
-            <div class="subheading mb-3">Réunion Interdisciplinaire de Chimiothérapie Anti-Infectieuse, Palais des Congrès, Paris, France</div>
-            <div>Talk by Pierre-Adrien Bihl with the scientific contribution of Pierre Filhine-Tresarrieu, Alexandre Saula, Gatien Ricotier and Antoine Port</div>
-          </div>
-          <div class="resume-date text-md-right">
-            <span class="text-primary">December 12-13, 2022</span>
-          </div>
-        </div>
-
-
-
-      <h2 class="mb-5">Talks in history of mathematics</h2>
-
-      <div class="resume-item d-flex flex-column flex-md-row mb-5">
-        <div class="resume-content mr-auto">
-     <p>       <img src="img/XiAn-min.png" class="mx-auto d-block" alt="GatienTalkXiAn"
-      style="max-width: 50%;">
-     </p>
-     </div>
-  </div>	
-
-      
-
-
-
-      <div class="resume-item d-flex flex-column flex-md-row mb-4">
-        <div class="resume-content mr-auto">
-          <h3 class="mb-0">Dear Jeremy (an event in the honor of Jeremy Gray)</h3>
-          <div class="subheading mb-3">Université Paris Cité, Paris, France</div>
-          <div>Securing an academic position in France during the interwar period: was it better back then ?</div>
-        </div>
-        <div class="resume-date text-md-right">
-          <span class="text-primary">March 18, 2024</span>
-        </div>
-      </div>
-
-
-   <div class="resume-item d-flex flex-column flex-md-row mb-4">
-    <div class="resume-content mr-auto">
-      <h3 class="mb-0">Mathématiques à l’œuvre (2). Mathématiques, littérature, arts</h3>
-      <div class="subheading mb-3">Collège de France, Paris, France</div>
-      <div>With Odile Chatirichvili (Collège de France) and Margaux Coquelle-Roëhm (Université de Poitiers) : "A la façon d'un poème" : ce que Bourbaki fait à Roubaud</div>
-    </div>
-    <div class="resume-date text-md-right">
-      <span class="text-primary">October 13-14, 2023</span>
-    </div>
-</div>
-
-<div class="resume-item d-flex flex-column flex-md-row mb-4">
-  <div class="resume-content mr-auto">
-    <h3 class="mb-0">Maurice Fréchet : Les mathématiques, l’abstrait et le concret</h3>
-    <div class="subheading mb-3">Institut Henri Poincaré, Paris, France</div>
-    <div>Maurice Fréchet and Bourbaki : cross paths of distant colleagues</div>
-  </div>
-  <div class="resume-date text-md-right">
-    <span class="text-primary">October 9-11, 2023</span>
-  </div>
-</div>
-
-<div class="resume-item d-flex flex-column flex-md-row mb-4">
-  <div class="resume-content mr-auto">
-    <h3 class="mb-0">Journées d'études du GDR DEMIPS</h3>
-    <div class="subheading mb-3">Strasbourg, France</div>
-    <div>L’enseignement du calcul différentiel et intégral par Henri Cartan entre 1931 et 1940 : une piste
-      d’étude historique des pratiques enseignantes</div>
-  </div>
-  <div class="resume-date text-md-right">
-    <span class="text-primary">March 28-30, 2023</span>
-  </div>
-</div>
-
-<div class="resume-item d-flex flex-column flex-md-row mb-4">
-  <div class="resume-content mr-auto">
-    <h3 class="mb-0">Second Joint Congress of Mathematics co-organized by the American Mathematical
-      Society, the European Mathematical Society and the Société Mathématique de France</h3>
-    <div class="subheading mb-3">Grenoble, France</div>
-    <div>Bourbaki, ordinary singularities and a singular collective</div>
-  </div>
-  <div class="resume-date text-md-right">
-    <span class="text-primary">July 18-22, 2022</span>
-  </div>
-</div>
-
-  	<div class="resume-item d-flex flex-column flex-md-row mb-4">
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
             <div class="resume-content mr-auto">
-              <h3 class="mb-0">Universals’ Locales : The International and Global History and Sociology of Modern 2020 Theoretical and Mathematical Sciences</h3>
-              <div class="subheading mb-3">Edinburgh, Scotland</div>
-              <div>Speaker in the roundtable "Professional, practical, and symbolic geographies"</div>
+              <h3 class="mb-0">Development and Validation of a Protein Electrophoresis Classification Algorithm: Tabular Data-Based Alternative</h3>
+              <div class="subheading mb-3">JMIR Formative Research, vol. 10, e83124 — Mazuir A, Ricotier G, Filhine-Tresarrieu P</div>
+              <div>A machine learning approach to serum protein electrophoresis classification using tabular numerical profiles (CatBoost), offering a more interpretable and computationally efficient alternative to image-based deep learning. The first peer-reviewed publication from the B2A Innovation algorithmic program.</div>
+              <div>
+                <a href="https://formative.jmir.org/2026/1/e83124" class="btn-thesis" target="_blank" rel="noopener"><i class="fa fa-file-text-o mr-1"></i> Full text</a>
+              </div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">January 28, 2026</span>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Correction de la kaliémie en fonction de la température et du délai pré-analytique</h3>
+              <div class="subheading mb-3">BIOMED-J, Palais des Congrès, Paris</div>
+              <div>E-poster presented by Pierre Filhine-Tresarrieu with the scientific contribution of Pierre-Adrien Bihl, Alexandre Saula and Gatien Ricotier</div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">May 23-24, 2024</span>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Etude de la prédictibilité de la résistance des Enterobacterales aux quinolones en fonction de la CMI de l’ofloxacine</h3>
+              <div class="subheading mb-3">Société Française de Microbiologie, Couvent des Jacobins, Rennes</div>
+              <div>Poster presented by Frédéric Ehretsmann with the scientific contribution of Pierre-Adrien Bihl, Pierre Filhine-Tresarrieu, Alexandre Saula and Gatien Ricotier</div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">October 4-6, 2023</span>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Hépatite E : plus-value du biologiste dans une pathologie sous diagnostiquée</h3>
+              <div class="subheading mb-3">BIOMED-J, Palais des Congrès, Paris</div>
+              <div>Talk by Pierre-Adrien Bihl with the scientific contribution of Pierre Filhine-Tresarrieu, Alexandre Saula and Gatien Ricotier</div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">March 9-10, 2023</span>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Etude de la cinétique de la propagation des variants du COVID-19</h3>
+              <div class="subheading mb-3">Réunion Interdisciplinaire de Chimiothérapie Anti-Infectieuse, Palais des Congrès, Paris</div>
+              <div>Talk by Pierre-Adrien Bihl with the scientific contribution of Pierre Filhine-Tresarrieu, Alexandre Saula, Gatien Ricotier and Antoine Port</div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">December 12-13, 2022</span>
+            </div>
+          </div>
+
+<h2 class="mb-4 text-primary" style="letter-spacing:.08em;text-transform:uppercase;">Talks in history of mathematics</h2>
+
+          <p class="mb-4">Selected invited talks and conference presentations. The recurring thread is the question of how mathematical writing, teaching, and collective organization shape what counts as rigorous — a question that rhymes, in the present day, with how a clinical algorithm earns the trust of its users.</p>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-5">
+            <div class="resume-content mr-auto">
+              <p><img src="img/XiAn-min.png" class="mx-auto d-block" alt="GatienTalkXiAn" style="max-width:50%;"></p>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Bourbaki, new archives, new approaches</h3>
+              <div class="subheading mb-3">CIRM — Centre International de Rencontres Mathématiques, Marseille</div>
+              <div>Des coupures aux espaces de Banach : exemples de Bourbakisation de l’enseignement d’Henri Cartan</div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">January 26–30, 2026</span>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Dear Jeremy (an event in the honor of Jeremy Gray)</h3>
+              <div class="subheading mb-3">Université Paris Cité, Paris</div>
+              <div>Securing an academic position in France during the interwar period: was it better back then?</div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">March 18, 2024</span>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Mathématiques à l’œuvre (2). Mathématiques, littérature, arts</h3>
+              <div class="subheading mb-3">Collège de France, Paris</div>
+              <div>With Odile Chatirichvili and Margaux Coquelle-Roëhm : « A la façon d’un poème » : ce que Bourbaki fait à Roubaud</div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">October 13-14, 2023</span>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Maurice Fréchet : Les mathématiques, l’abstrait et le concret</h3>
+              <div class="subheading mb-3">Institut Henri Poincaré, Paris</div>
+              <div>Maurice Fréchet and Bourbaki : cross paths of distant colleagues</div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">October 9-11, 2023</span>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Journées d’études du GDR DEMIPS</h3>
+              <div class="subheading mb-3">Strasbourg</div>
+              <div>L’enseignement du calcul différentiel et intégral par Henri Cartan entre 1931 et 1940 : une piste d’étude historique des pratiques enseignantes</div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">March 28-30, 2023</span>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Second Joint Congress of Mathematics — AMS, EMS &amp; SMF</h3>
+              <div class="subheading mb-3">Grenoble</div>
+              <div>Bourbaki, ordinary singularities and a singular collective</div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">July 18-22, 2022</span>
+            </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Universals’ Locales — International and Global History and Sociology of Modern Theoretical and Mathematical Sciences</h3>
+              <div class="subheading mb-3">Edinburgh</div>
+              <div>Speaker in the roundtable “Professional, practical, and symbolic geographies”</div>
             </div>
             <div class="resume-date text-md-right">
               <span class="text-primary">January 8-9, 2020</span>
             </div>
-	 </div>
+          </div>
 
-	 <div class="resume-item d-flex flex-column flex-md-row mb-4">
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
             <div class="resume-content mr-auto">
               <h3 class="mb-0">The Fifth International Conference on History of Modern Mathematics</h3>
-              <div class="subheading mb-3">Xi'an, China</div>
-              <div>At the beginning of Bourbaki's project : Henri Cartan's teaching of Differential and Integral Calculus between 1931 and 1940</div>
+              <div class="subheading mb-3">Xi’an, China</div>
+              <div>At the beginning of Bourbaki’s project: Henri Cartan’s teaching of Differential and Integral Calculus between 1931 and 1940</div>
             </div>
             <div class="resume-date text-md-right">
               <span class="text-primary">August 18-24, 2019</span>
             </div>
-	 </div>
+          </div>
 
-
-	<div class="resume-item d-flex flex-column flex-md-row mb-4">
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
             <div class="resume-content mr-auto">
               <h3 class="mb-0">History of Science Society 2019 Annual Meeting</h3>
-              <div class="subheading mb-3">Utrecht, Netherlands</div>
-              <div>Speaker in the roundtable "Bourbaki reconsidered : origins, operations, and legacies" organised by Michael Barany</div>
+              <div class="subheading mb-3">Utrecht</div>
+              <div>Speaker in the roundtable “Bourbaki reconsidered: origins, operations, and legacies” organised by Michael Barany</div>
             </div>
             <div class="resume-date text-md-right">
               <span class="text-primary">July 23-27, 2019</span>
             </div>
-	 </div>
+          </div>
 
-   <div class="resume-item d-flex flex-column flex-md-row mb-4">
-    <div class="resume-content mr-auto">
-      <h3 class="mb-0">Seminars</h3>
-      <div>- Séminaire de l'ANR BANANA, Site Pouchet (CNRS), Paris, June 3, 2024 : D'un fonds à l'autre : ce que les cahiers d'Henri Cartan révèlent sur Bourbaki </div>
-      <div>- Séminaire d'histoire des mathématiques, Université de Lille, March 22, 2024 : De Goursat à Bourbaki : Henri Cartan et l'enseignement du Calcul différentiel et intégral à l'université de Strasbourg entre 1931 et 1940</div>
-      <div>- Séminaire IREM de Reims, Université de Reims Champagne-Ardenne, May 10, 2023 : A l'origine de Bourbaki : l'évolution de l'enseignement du calcul différentiel et intégral d'Henri Cartan entre 1931 et 1940</div>
-      <div>- Oberseminar Geschichte der Mathematik, Bergische Universität Wuppertal, April 7, 2022 : At the beginning of Bourbaki’s project : Henri Cartan’s teaching of Calculus between 1931 and 1940</div>
-      <div>- Séminaire d'histoire des mathématiques, Archives Henri Poincaré, Nancy, December 11, 2018 : De Goursat à Bourbaki : Henri Cartan et l'enseignement du Calcul différentiel et intégral à l'université de Strasbourg entre 1931 et 1940</div>
-    </div>
-    <div class="resume-date text-md-right">
-      <span class="text-primary">2018 - 2024</span>
-    </div>
-  </div>
-
-	<div class="resume-item d-flex flex-column flex-md-row mb-4">
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
             <div class="resume-content mr-auto">
-              <h3 class="mb-0">27th-30th Novembertagung on the History and Philosophy of Mathematics</h3>
-              <div class="subheading mb-3">An annual international conference on the history and philosophy of mathematics, by young scholars, for young scholars</div>
-              <div>- Institut de Recherche Mathématique Avancée, Strasbourg, October 31 - November 2, 2019 : organizer </div>
-              <div>- Institute of Mathematics of the University of Seville, November 28-30, 2018 : Transition of the style of mathematical publications during the 20th century </div>
-              <div>- Center for Logic and Philosophy of Science, Bruxelles, November 2-4, 2017 : Trends in and around the Bourbaki group through quantitative data </div>
-              <div>- Sandbjerg Gods, the Aarhus University Conference Center, Danemark, November 24-26,  2016 : On Bourbaki's choices about the <i> Intégration </i> of 1952 </div>
+              <h3 class="mb-0">Seminars</h3>
+              <div>— Séminaire de l’ANR BANANA, Site Pouchet (CNRS), Paris, June 3, 2024 : D’un fonds à l’autre : ce que les cahiers d’Henri Cartan révèlent sur Bourbaki</div>
+              <div>— Séminaire d’histoire des mathématiques, Université de Lille, March 22, 2024 : De Goursat à Bourbaki : Henri Cartan et l’enseignement du Calcul différentiel et intégral à l’université de Strasbourg entre 1931 et 1940</div>
+              <div>— Séminaire IREM de Reims, May 10, 2023 : A l’origine de Bourbaki : l’évolution de l’enseignement du calcul différentiel et intégral d’Henri Cartan entre 1931 et 1940</div>
+              <div>— Oberseminar Geschichte der Mathematik, Bergische Universität Wuppertal, April 7, 2022 : At the beginning of Bourbaki’s project: Henri Cartan’s teaching of Calculus between 1931 and 1940</div>
+              <div>— Séminaire d’histoire des mathématiques, Archives Henri Poincaré, Nancy, December 11, 2018 : De Goursat à Bourbaki : Henri Cartan et l’enseignement du Calcul différentiel et intégral à l’université de Strasbourg entre 1931 et 1940</div>
             </div>
             <div class="resume-date text-md-right">
-              <span class="text-primary">November 2016 - November 2019</span>
+              <span class="text-primary">2018 – 2026</span>
             </div>
-	 </div>
+          </div>
+
+          <div class="resume-item d-flex flex-column flex-md-row mb-4">
+            <div class="resume-content mr-auto">
+              <h3 class="mb-0">Novembertagung on the History and Philosophy of Mathematics</h3>
+              <div class="subheading mb-3">An annual conference by young scholars, for young scholars</div>
+              <div>— IRMA, Strasbourg, October 31 – November 2, 2019 : organizer</div>
+              <div>— University of Seville, November 28-30, 2018 : Transition of the style of mathematical publications during the 20th century</div>
+              <div>— Center for Logic and Philosophy of Science, Bruxelles, November 2-4, 2017 : Trends in and around the Bourbaki group through quantitative data</div>
+              <div>— Aarhus University Conference Center, November 24-26, 2016 : On Bourbaki’s choices about the <i>Intégration</i> of 1952</div>
+            </div>
+            <div class="resume-date text-md-right">
+              <span class="text-primary">November 2016 – November 2019</span>
+            </div>
+          </div>
 
         </div>
       </section>
@@ -452,17 +551,10 @@
     </div>
 
     <!-- Bootstrap core JavaScript -->
-    <script src="vendor/jquery/jquery.min.js"></script>
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="vendor/jquery/jquery.min.js"></script>
     <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 
     <!-- Plugin JavaScript -->
     <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
 
-    <!-- Custom scripts for this template -->
-    <script src="js/resume.min.js"></script>
-
-  </body>
-
-<!-- Pour les liens :  <a href="lien">texte</a>  -->
-
-</html>
+    <!-- Cust
