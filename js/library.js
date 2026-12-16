@@ -1,0 +1,408 @@
+function smoothRange(n,start,end){
+  const u=clamp((n-start)/(end-start));
+  return u*u*(3-2*u);
+}
+
+// Interpolate the intermediate camera poses without coming to a stop at each
+// one. The ends have zero velocity so that a reading pause is perfectly still.
+function travel(path,t){
+  const u=clamp(t)*(path.length-1);
+  const i=Math.min(Math.floor(u),path.length-2);
+  const a=path[i],b=path[i+1],f=u-i;
+  return a.map((v,k)=>{
+    const start=i?(b[k]-path[i-1][k])/2:0;
+    const end=path[i+2]?(path[i+2][k]-v)/2:0;
+    return v+(b[k]-v)*f*f*(3-2*f)+f*(1-f)*((1-f)*start-f*end);
+  });
+}
+
+(() => {
+  reduced.addEventListener('change',()=>location.reload());
+  if(reduced.matches || !CSS.supports('transform-style','preserve-3d')){
+    document.querySelectorAll('.volume').forEach(el=>el.open=true);
+    tourNavigation.nativeFlow();
+    // On rotation, keep a direct link aligned below the header if the
+    // reader has not scrolled away from it. Leave free reading to the browser.
+    let aligned,previousWidth=innerWidth;
+    addEventListener('scroll',()=>{
+      if(previousWidth!==innerWidth)return;
+      const link=document.getElementById(location.hash.slice(1));
+      const top=parseFloat(getComputedStyle(root).scrollPaddingTop);
+      aligned=link && Math.abs(link.getBoundingClientRect().top-top-
+        parseFloat(getComputedStyle(link).scrollMarginTop))<2?link:null;
+    },{passive:true});
+    addEventListener('resize',()=>{
+      for(const scene of scenes)illustrate(scene.i,scene.canvas,.4,2,0);
+      if(previousWidth!==innerWidth)aligned?.scrollIntoView();
+      previousWidth=innerWidth;
+    });
+    // The full document is taller than the tour. Keep the requested topic
+    // in view when changing the system preference from the middle of a visit.
+    const target=document.getElementById(location.hash.slice(1));
+    if(target)addEventListener('pageshow',()=>{
+      requestAnimationFrame(()=>target.scrollIntoView());
+    },{once:true});
+    return;
+  }
+  const stage=document.querySelector('#aisle');
+  const world=document.querySelector('#world');
+  const hero=document.querySelector('.hero');
+  const skyline=hero.querySelector('.skyline');
+  const jacket=hero.querySelector('.frontispiece');
+  const exit=document.querySelector('footer');
+  const note=document.createElement('div');
+  note.className='visit-note';
+  note.setAttribute('aria-hidden','true');
+  stage.append(note);
+  drawStrasbourg(skyline);
+  const drawAisle=libraryBackdrop(stage);
+  root.classList.add('tour');
+  const {computer,projection,drawTalks,layout}=mountExhibits(world,stage);
+  const [about,data,health,archiveScene,talks]=scenes;
+  const showProjectionNav=tourNavigation.projectionBar(talks.items);
+  const books=archiveScene.items;
+  const shelfStop={id:archiveScene.id,scene:archiveScene};
+  const reader=createReader(books);
+
+  let width,height,focal,unit,total,finish,threshold,cityHeight,spire;
+  let active,lastTime=0,lastPosition=-1,lastFrame=0;
+  let stops=[],destinations=new Map();
+  let settleTimer,manualDirection=1,scrollTarget=null,glide=null;
+  function measure(){
+    width=stage.clientWidth;
+    height=stage.clientHeight;
+    focal=Math.min(width*.65,height*1.07);
+    stage.style.setProperty('--focus',focal+'px');
+    hero.hidden=false;
+    const below=jacket.offsetWidth===width;
+    cityHeight=below?Math.max(1,height-jacket.offsetHeight):height;
+    spire=below?width*.53:(width+jacket.offsetWidth)/2;
+    const planes=layout(width,height,focal);
+    reader.size(width,height);
+    destinations=new Map([['page-top',0],['apropos',0]]);
+    stops=[];
+    unit=Math.max(625,Math.min(940,height));
+    let y=0;
+    // Camera coordinates: lateral, vertical (down), distance, yaw, pitch.
+    let pose=[-170,-680,-1980,0,31];
+    function stop(item,move,hold,...path){
+      const start=y;
+      const face=y+move*unit;
+      const extra=item.scroller?Math.max(0,item.scroller.scrollHeight-item.scroller.clientHeight):0;
+      const end=face+hold*unit+extra;
+      Object.assign(item,{start,face,end,extra,path:[pose,...path]});
+      pose=path.at(-1);
+      stops.push(item);
+      destinations.set(item.id,face+Math.min(42,hold*unit*.25));
+      y=end;
+    }
+    const fit=(w,h,span=.85)=>focal*Math.max(w/(width*span),h/(height*.8));
+    const workstation=[(planes?.monitor.distance??fit(1008,568))-1280,-185+(planes?.monitor.dy??0),3100,-90,0];
+    const labX=(planes?.lab.distance??fit(950,547,.78))-1230;
+    const labY=-139+(planes?.lab.dy??0);
+    const shelf=[1440-(planes?.shelf.distance??fit(1200,700)),-15,8820,90,0];
+    const auditorium=[-155,-35,11500-focal*Math.max(2670/width,1510/height),0,0];
+    const screen=planes?[0,-80+planes.screen.dy,11500-planes.screen.distance,0,0]:
+      [0,-22,11500-focal*Math.max(1780/(width*.8),910/(height*.77)),0,0];
+    stop(about.items[0],1.53,.4,[-165,-655,-1530,0,25],[-145,-390,-820,0,13],[-110,-115,-270,0,3]);
+    threshold=about.items[0].face;
+    stop(about.items[1],.72,.38,[-325,-140,340,-67,4]);
+    stop(about.items[2],1.08,.38,[-40,-185,710,0,5],[245,-115,960,65,4]);
+    stop(about.items[3],.78,.42,[-100,-85,1440,0,2]);
+    stop(data.items[0],1.52,.72,[-105,-190,2350,-32,7],[80,-200,3010,-78,2],workstation);
+    stop(data.items[1],.38,.72,workstation);
+    for(const [i,item] of health.items.entries()){
+      const d=item.distance;
+      stop(item,i ? .83 : 1.04,.62,[labX+350,-195,d-(i?740:1090),-72,6],[labX,labY,d,-90,0]);
+    }
+    stop(shelfStop,2.1,.38,
+      [0,-172,8490,-56,6],[-80,-220,8680,0,7],[-110,-110,8800,62,4],shelf);
+    for(const book of books){
+      book.start=y;
+      book.face=y+unit*1.1;
+      book.end=book.face+unit*.55+(book.extra||0);
+      book.closed=book.end+unit*.64;
+      book.path=[shelf,shelf];
+      stops.push(book);
+      destinations.set(book.id,book.face+42);
+      y=book.closed+unit*.045;
+    }
+    for(const [i,item] of talks.items.entries()){
+      // Establish the stage, then finish the approach on the title slide.
+      if(!i)stop(item,2.1,1.25,[180,-160,8970,38,5],[-95,-148,9310,0,3],auditorium,screen);
+      else if(item.view.classList.contains('overview'))stop(item,.32,.82,screen);
+      else if(item.group===2)stop(item,.42,.46,screen);
+      else stop(item,.28,.42,screen);
+    }
+    destinations.set('history-publications',destinations.get(talks.items[1].id));
+    for(const s of scenes){
+      const first=stops.find(item=>item.scene===s);
+      s.enter=first.start;
+      s.face=first.face;
+      destinations.set(s.id,destinations.get(first.id));
+    }
+    finish=y;
+    total=Math.ceil(finish+unit*.68);
+    root.style.setProperty('--track',(innerHeight+total)+'px');
+    lastPosition=-1;
+  }
+  function entry(y){
+    const t=y/threshold;
+    hero.hidden=t>=.63;
+    if(hero.hidden)return;
+    const zoom=smoothRange(t,0,.32);
+    const plunge=smoothRange(t,.22,.64);
+    // Keep the portrait still. The city expands across the opening spread,
+    // brings the finial to centre, then follows the sandstone down to the hall.
+    const trim=smoothRange(t,.025,.27);
+    const visible=cityHeight+(height-cityHeight)*trim;
+    const scale=Math.max(visible/1500,width/(cityHeight<height?1880:4300))*(1+1.5*zoom+1.4*plunge);
+    const x=spire+(width*.5-spire)*zoom;
+    const top=height-visible+visible*(.123333+.18*zoom)-(185+895*plunge)*scale;
+    hero.style.setProperty('--titles',1-smoothRange(t,0,.115));
+    skyline.style.transform='translate3d('+(x-1000*scale)+'px,'+top+'px,0) scale('+scale+')';
+    hero.style.setProperty('--trim',(100*trim)+'%');
+    const edge=100-128*smoothRange(t,.4,.63);
+    hero.style.maskImage=edge===100?'none':'linear-gradient(black '+edge+'%, transparent '+(edge+28)+'%)';
+    hero.inert=t>.04;
+  }
+  function camera(y,item){
+    const view=travel(item.path,(y-item.start)/(item.face-item.start));
+    const [x,v,d,yaw,pitch]=view;
+    entry(y);
+    if(y>=threshold*.39)drawAisle(width,height,focal,view);
+    world.style.transform='translateZ('+focal+'px) rotateX('+(-pitch)+'deg) rotateY('+yaw+
+      'deg) translate3d('+(-x)+'px,'+(-v)+'px,'+d+'px)';
+    const end=smoothRange(y,finish,total-1);
+    exit.style.transform='translateY('+((1-end)*112)+'%)';
+    exit.inert=end<.65;
+    exit.style.visibility=end===0?'hidden':'visible';
+  }
+
+  function show(item,amount,offset,live){
+    const el=item.view;
+    el.style.visibility=amount>0?'visible':'hidden';
+    el.style.opacity=amount;
+    el.style.transform='translateY('+offset+'px)';
+    el.inert=!live;
+  }
+  function changeSlide(scene,y,live){
+    const items=scene.items;
+    const index=Math.max(0,items.findLastIndex(i=>i.start<=y));
+    const current=items[index];
+    const f=index?smoothRange(y,current.start,current.face):1;
+    for(const [i,item] of items.entries()){
+      const offset=i-index+1-f;
+      if(Math.abs(offset)>=1){
+        if(item.view.style.visibility!=='hidden')show(item,0,0,false);
+        continue;
+      }
+      if(scene===talks && !current.city){
+        // Move one soft edge across the projection instead of fading the
+        // entire screen to white. The map has its own transition for talks.
+        const feather=10;
+        const edge=100-(100+2*feather)*Math.abs(offset);
+        const direction=offset>0?'top':'bottom';
+        item.view.style.maskImage=offset===0?'none':
+          `linear-gradient(to ${direction},black ${edge}%,transparent ${edge+feather}%)`;
+        show(item,1,40*offset,live && Math.abs(offset)<.2);
+      }else{
+        const opacity=1-smoothRange(Math.abs(offset),0,.56);
+        item.view.style.maskImage='none';
+        show(item,opacity,85*offset,live && opacity>.8);
+      }
+    }
+  }
+  function render(y){
+    const item=stops.find(i=>y<(i.closed??i.end))||stops.at(-1);
+    // In a gap the arrows already target the next stop, but the shelf
+    // remains visible and clickable until the camera actually leaves it.
+    const s=y<item.start?archiveScene:item.scene;
+    active=item;
+    camera(y,item);
+    const next=scenes[s.i+1];
+    tourNavigation.locate(s.i,next?clamp((y-s.enter)/(next.enter-s.enter)):0);
+    showProjectionNav(y>=talks.face-12 && y<=finish?item:null);
+    const progress=clamp((y-item.face)/(item.end-item.face));
+    const reading=clamp((y-item.face-.14*unit)/Math.max(1,item.extra||0));
+    if(item.scroller){
+      item.scroller.scrollTop=item.extra*reading;
+      item.scroller.classList.toggle('overflow',item.scroller.scrollTop<item.extra-1);
+      item.scroller.classList.toggle('continued',item.scroller.scrollTop>1);
+    }
+    for(const panel of about.items){
+      const incoming=smoothRange(y,panel.face-.23*unit,panel.face);
+      const outgoing=smoothRange(y,panel.end,panel.end+.18*unit);
+      const opacity=incoming-outgoing;
+      show(panel,opacity,28*(1-incoming-outgoing),opacity>.8);
+    }
+    changeSlide(data,y,s===data);
+    changeSlide(talks,y,s===talks);
+    drawTalks(item,y);
+    for(const entry of health.items)entry.view.inert=entry!==item;
+    computer.inert=s!==data;
+    projection.inert=s!==talks || y<talks.face-50 || y>finish;
+    archiveScene.progress=clamp((y-archiveScene.face)/(talks.enter-archiveScene.face));
+    const phase=s===archiveScene && item.closed?
+      Math.min(clamp((y-item.start)/(item.face-item.start)),clamp((item.closed-y)/(item.closed-item.end))):0;
+    archiveScene.node.inert=s!==archiveScene || y<s.face-12 || phase>.2;
+    if(phase>0)reader.draw(item,phase,reading);
+    else reader.hide();
+    item.progress=progress;
+    note.hidden=y<s.enter+.09*unit || y>s.face-.1*unit || s===about;
+    if(!note.hidden)note.textContent=['','←  Data science','Health innovation  →','History of mathematics  →','↑  Publications & talks'][s.i];
+  }
+
+  // Keep the longer turns and the plunge slower than a page jump. Any new
+  // scroll input immediately takes over from this hands-off settling motion.
+  function glideTo(top){
+    const distance=Math.abs(top-scrollY);
+    if(distance<2)return;
+    glide={from:scrollY,top,at:scrollY,start:performance.now(),
+      duration:Math.min(1700,220+distance/unit*815)};
+  }
+  function tick(now){
+    if(glide){
+      const {from,top,at,start,duration}=glide;
+      if(Math.abs(scrollY-at)>1)glide=null;
+      else{
+        const t=clamp((now-start)/duration);
+        scrollTo({top:from+(top-from)*smoothRange(t,0,1),behavior:'instant'});
+        glide.at=scrollY;
+        if(t===1)glide=null;
+      }
+    }
+    const target=Math.min(total,Math.max(0,scrollY));
+    const delta=target-lastPosition;
+    const elapsed=Math.min(48,now-lastFrame);
+    lastFrame=now;
+    // Keep smoothing when the glide takes over from the wheel. A single
+    // gesture can span a full viewport, including the header.
+    const y=lastPosition<0 || Math.abs(delta)>innerHeight*1.5 || Math.abs(delta)<.6
+      ? target : target-delta*Math.exp(-elapsed/82);
+    if(lastPosition!==y){render(y);lastPosition=y;}
+    if(now-lastTime>32 && !document.hidden){
+      lastTime=now;
+      const t=now/1000;
+      active.paint?.(active.progress,t);
+      if(lastPosition>=archiveScene.enter && lastPosition<talks.enter)
+        illustrate(3,archiveScene.canvas,archiveScene.progress,t,0);
+    }
+    requestAnimationFrame(tick);
+  }
+  function navigate(id,remember=true){
+    if(!destinations.has(id))return;
+    if(remember && location.hash!=='#'+id)history.pushState(null,'','#'+id);
+    scrollTarget=destinations.get(id);
+    clearTimeout(settleTimer);
+    // Always animate a single volume change, wherever reading stopped.
+    const adjacentBook=active.closed && books.some(book=>book.id===id && Math.abs(book.n-active.n)===1);
+    const short=adjacentBook || Math.abs(scrollTarget-scrollY)<height*2.35;
+    glide=null;
+    if(short)glideTo(scrollTarget);
+    else{
+      lastPosition=-1;
+      scrollTo({top:scrollTarget,behavior:'instant'});
+    }
+  }
+  document.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+    const link=event.target.closest('a[href^="#"]');
+    const book=event.target.closest('.volume>summary');
+    const id=link?.hash.slice(1)||book?.parentElement.id;
+    if(!destinations.has(id))return;
+    event.preventDefault();
+    navigate(id);
+  });
+  const flip=step=>{
+    const goal=stops[stops.indexOf(active)+step];
+    if(goal)navigate(goal.id);
+    else if(step<0)navigate('page-top');
+  };
+  document.querySelector('#prev').onclick=()=>flip(-1);
+  document.querySelector('#next').onclick=()=>flip(1);
+  document.querySelector('#return').onclick=()=>navigate(archiveScene.id);
+  // Tab can scroll an overflow:hidden article independently of the tour.
+  // Keep the focused link in the same place on the next scroll or rotation.
+  document.addEventListener('focusin',event=>{
+    const {extra,face,scroller,closed}=active;
+    if(!extra || !event.target.matches(':focus-visible'))return;
+    const start=face+.14*unit;
+    const offset=Math.min(extra,Math.max(0,scrollY-start));
+    let target;
+    if(scroller?.contains(event.target)){
+      target=scroller.scrollTop;
+    }else if(closed && event.target.closest('#reader')){
+      const bounds=event.target.getBoundingClientRect();
+      const top=stage.getBoundingClientRect().top+8;
+      target=offset+Math.min(0,bounds.top-top)+Math.max(0,bounds.bottom-innerHeight+8);
+    }
+    if(target===undefined || Math.abs(target-offset)<1)return;
+    glide=null;
+    lastPosition=-1;
+    scrollTo({top:start+Math.min(extra,Math.max(0,target)),behavior:'instant'});
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey)return;
+    if(e.key==='Escape' && !document.querySelector('#reader').hidden)navigate(archiveScene.id);
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();
+      if(scrollY<active.face-1 && e.key==='ArrowRight')navigate(active.id);
+      else flip(e.key==='ArrowRight'?1:-1);
+    }
+  });
+  addEventListener('popstate',()=>navigate(location.hash.slice(1)||'page-top',false));
+  // Complete a gesture between two reading positions, including a cover
+  // left half open. Long text still moves by its native scroll distance.
+  let previousY=scrollY;
+  addEventListener('scroll',()=>{
+    manualDirection=scrollY>=previousY?1:-1;
+    previousY=scrollY;
+    clearTimeout(settleTimer);
+    settleTimer=setTimeout(()=>{
+      if(scrollTarget!==null && Math.abs(scrollY-scrollTarget)<2){scrollTarget=null;return;}
+      scrollTarget=null;
+      const b=stops.find(i=>scrollY<(i.closed??i.end));
+      if(!b)return;
+      const forward=manualDirection>0;
+      let target;
+      // Land inside the gap between books in both directions. Rounding at
+      // the exact spine position could otherwise start a second glide.
+      if(scrollY<b.start){
+        if(location.hash!=='#'+archiveScene.id)history.replaceState(null,'','#'+archiveScene.id);
+        return;
+      }
+      if(scrollY<b.face-1)target=forward?b.face+12:Math.max(0,b.start-12);
+      else if(b.closed && scrollY>b.end+1)target=forward?b.closed+12:b.end-12;
+      else if(location.hash!=='#'+b.id)history.replaceState(null,'','#'+b.id);
+      if(scrollY===0 && location.hash)history.replaceState(null,'',location.href.split('#')[0]);
+      if(target!==undefined)glideTo(target);
+    },260);
+  },{passive:true});
+  // Wrapping changes the length of a reading stop. Preserve the phase
+  // (approach, reading, closing, gap or footer) independently of that length.
+  function phases(item){
+    if(!item)return [finish,total];
+    const read=item.face+unit*.14;
+    return [item.start-unit*.045,item.start,item.face,read,read+item.extra,item.end,item.closed??item.end];
+  }
+  function resize(){
+    const y=glide?.top??(lastPosition<0?previousY:lastPosition);
+    const item=stops.find(stop=>y<(stop.closed??stop.end));
+    const before=phases(item);
+    const i=Math.min(before.length-2,before.findLastIndex(position=>position<=y));
+    const fraction=clamp((y-before[i])/Math.max(1,before[i+1]-before[i]));
+    clearTimeout(settleTimer);
+    glide=null;
+    measure();
+    const after=phases(item);
+    scrollTarget=after[i]+fraction*(after[i+1]-after[i]);
+    scrollTo({top:scrollTarget,behavior:'instant'});
+    previousY=scrollY;
+  }
+  addEventListener('resize',resize);
+  history.scrollRestoration='manual';
+  measure();
+  scrollTo({top:destinations.get(location.hash.slice(1))||0,behavior:'instant'});
+  tick(performance.now());
+})();

@@ -1,0 +1,320 @@
+#aisle, #reader[hidden] {display:none}
+.tour {overflow-x:clip;overflow-anchor:none}
+.tour body {height:var(--track)}
+.tour header {position:fixed;inset:0 0 auto;z-index:10}
+.tour main {overflow:visible}
+/* A fragment link must never scroll the exhibits away from the fixed backdrop. */
+.tour #aisle {display:block;position:fixed;inset:var(--bar) 0 0;overflow:clip;perspective:var(--focus);perspective-origin:50% 50%}
+.environment {display:block;position:fixed;top:var(--bar);left:0;width:100%;height:calc(100% - var(--bar));pointer-events:none}
+#world {position:absolute;width:0;height:0;top:50%;left:50%;transform-style:preserve-3d;will-change:transform}
+.vignette {position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,#292b3005 80%,#09112c1f 105%)}
+.skyline {display:none}
+.tour .hero {position:fixed;inset:var(--bar) 0 0;z-index:2;min-height:0;pointer-events:none;overflow:hidden;background:#d6e7f2}
+.tour .hero[hidden] {display:none}
+.tour .skyline {display:block;position:absolute;top:0;left:0;transform-origin:0 0;width:2000px;height:1500px}
+.tour .frontispiece {position:absolute;inset:0 auto 0 0;margin:0;width:58%;pointer-events:auto;
+  clip-path:inset(0 var(--trim,0%) 0 0);background:var(--paper);box-shadow:none}
+.tour .jacket {padding:0 8.6%;display:grid;grid-template-columns:1fr 30%;gap:0 5%;align-content:center}
+.tour .imprint {display:none}
+.tour .portrait {position:relative;grid-column:2;grid-row:1;width:100%;right:auto;top:auto;margin-top:1%;aspect-ratio:4/5}
+.tour .intro {display:contents}
+.tour .intro>*,.tour .explore {opacity:var(--titles,1)}
+.tour .location {grid-area:1/1;align-self:start;margin:0;font:500 min(2.35cqw,2vh) var(--mono);letter-spacing:.08em}
+.tour h1 {grid-area:1/1;margin-top:min(7cqw,6vh);font-size:min(17cqw,13vh)}
+.tour .role,.tour .contact,.tour .explore {grid-column:1/-1}
+.tour .role {font-size:clamp(18px,min(3.75cqw,2.72vh),29px);max-width:28em;margin:min(6cqw,5vh) 0 min(4.5cqw,3.8vh)}
+.tour .explore {justify-self:start;margin-top:min(8cqw,7vh)}
+.tour footer.wrap {position:fixed;bottom:0;left:0;z-index:1;right:0;padding:14px 5%;line-height:1.45}
+.tour footer p {margin:0}
+.tour footer p:not(.last-update) {display:inline;margin-right:1em}
+.visit-note {position:absolute;z-index:2;bottom:3.2vh;left:50%;translate:-50% 0;pointer-events:none;color:white;font:16px var(--body);background:#15202ded;padding:12px 22px;white-space:nowrap}
+
+.caption-rail {position:absolute;inset:0;pointer-events:none}
+.story {position:absolute;bottom:4.5%;left:50%;translate:-50% 0;width:min(48vw,740px);background:#fffef9fa;
+  padding:clamp(24px,3.6vh,42px) clamp(30px,3vw,54px);box-shadow:0 12px 48px #0e23382e;pointer-events:auto}
+.story:before {content:'';position:absolute;top:0;left:0;width:13%;height:5px;background:var(--accent)}
+.story h3 {font-size:clamp(34px,4.85vh,64px);margin:0 0 .36em}
+.story p {font:clamp(16px,2.12vh,22px)/1.46 var(--body);margin:0}
+.cue {font:600 clamp(14px,1.8vh,19px) var(--body);color:var(--accent);margin-top:1em}
+.story:nth-child(2) {left:auto;right:4%;translate:0;width:min(39vw,590px)}
+.story:nth-child(3) {left:4%;translate:0;width:min(39vw,590px)}
+.story:nth-child(2) .cue {text-align:right}
+
+@media (max-width:1060px) {
+  .tour .frontispiece {width:62%}
+  .tour .jacket {padding:0 6%}
+  .tour .location {font-size:clamp(10px,3cqw,14px)}
+  .tour h1 {margin-top:max(26px,7cqw)}
+  .story,.story:nth-child(2),.story:nth-child(3) {width:min(92%,550px);padding:20px 24px}
+}
+@media (max-width:700px) and (orientation:portrait) {
+  .tour .frontispiece {inset:0 0 auto;width:100%;clip-path:inset(0 0 var(--trim,0%) 0)}
+  .tour .jacket {height:auto;padding:clamp(18px,4svh,48px) 6%;grid-template-columns:minmax(0,1fr) 30%}
+  .tour .portrait {align-self:center;max-width:15svh}
+  .tour .location {letter-spacing:.045em;font-size:clamp(10px,3.35cqw,14px)}
+  .tour h1 {font-size:min(17cqw,8svh)}
+  .tour .role {font-size:clamp(16px,4.6vw,20px);line-height:1.4;margin:2.5svh 0 1svh}
+  .tour .explore {margin-top:2svh;padding:13px 20px}
+  .story,.story:nth-child(2),.story:nth-child(3) {bottom:3%;padding:20px}
+  .story h3 {font-size:30px}
+  .story p {font-size:16px}
+}
+@media (max-height:590px) and (orientation:landscape) {
+  .tour .frontispiece {width:64%}
+  .tour .jacket {padding:0 5%;grid-template-columns:1fr 25%}
+  .tour .portrait {max-width:22svh;justify-self:end}
+  .tour .location {font-size:11px}
+  .tour h1 {margin-top:22px;font-size:min(15cqw,11vh)}
+  .tour .role {font-size:clamp(14px,4.2vh,17px);line-height:1.32;margin:3vh 0 1vh;max-width:none}
+  .tour .contact {column-gap:12px}
+  .tour .contact a {font-size:14px;min-height:32px}
+  .tour .contact a+a {padding-left:12px}
+  .tour .explore {margin-top:2vh;padding:9px 16px;font-size:14px}
+  .story,.story:nth-child(2),.story:nth-child(3) {padding:14px 20px;width:min(92%,580px)}
+  .story h3 {font-size:24px}
+  .story p {font-size:15px;line-height:1.33}
+  .cue {margin-top:.5em}
+}
+@media (max-width:980px), (max-height:590px) {
+  .tour footer.wrap {width:100%;padding:10px 4%;font-size:14px;line-height:1.4}
+  .visit-note {padding:8px 14px;font-size:14px}
+}
+@media (max-width:649px) {
+  .tour footer.wrap {font-size:13px;line-height:1.35}
+  .tour footer p:not(.last-update) {display:block;margin:0 0 3px}
+}
+
+/* The monitor and exhibit boards sit in the same perspective as the worktop. */
+.display {position:absolute;transform-origin:0 0;backface-visibility:hidden;background:#fcfcfc}
+.display-surface {position:absolute;inset:0;overflow:hidden}
+.monitor {width:1260px;height:710px;border:16px solid #1c2329;border-bottom-width:28px;border-radius:20px;
+  box-shadow:0 0 0 4px #65737d,0 30px 24px #12192530}
+.placard {width:1250px;height:720px;border:9px solid #dfe6e6;background:var(--stock);box-shadow:0 0 0 3px #8da3a8,0 15px 25px #0f3e4959}
+.research {position:absolute;inset:0;display:grid;grid-template-columns:46% 54%;align-items:center}
+.chart {margin:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:0 38px;background:#edf3fb}
+.placard .chart {background:#e8f4f1}
+.chart canvas,.projection canvas {display:block;width:100%;height:auto;aspect-ratio:440/292}
+.chart figcaption,.instrument-title,.slide-label {display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.chart figcaption {font:18px var(--body);color:var(--muted);margin:38px 0 0;padding-top:18px;border-top:1px solid #aebac7}
+.chart b {color:#27334b}
+.research-copy {padding:40px 48px;display:flex;flex-direction:column;min-height:0;height:100%;justify-content:center}
+.research-copy .subheading {font-size:20px;line-height:1.35;color:#495566;margin-bottom:18px}
+.instrument-title,.slide-label,.slide-credit {color:var(--accent);font:20px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.055em}
+.instrument-title {margin-bottom:25px}
+.placard .instrument-title {color:#10665c}
+.scroll-copy {min-height:0;overflow:hidden;font:22px/1.43 var(--body);letter-spacing:-.014em}
+.scroll-copy p {margin:0}
+.scroll-copy h3 {font-size:47px;margin-bottom:16px}
+.scroll-copy h3 a {color:inherit;text-decoration:none}
+.scroll-copy h3 a:after {content:' ↗';font-size:.62em;color:var(--accent);vertical-align:top}
+.scroll-copy h3 a:hover {color:var(--accent)}
+.aside-link {display:inline-block;margin-top:14px;font-size:18px}
+:is(.scroll-copy,.opening).overflow {--fade-end:18px}
+:is(.scroll-copy,.opening).continued {--fade-start:14px}
+:is(.scroll-copy,.opening):is(.overflow,.continued):not(:focus-within) {
+  mask-image:linear-gradient(transparent,black var(--fade-start,0px),black calc(100% - var(--fade-end,0px)),transparent)
+}
+
+.projection {width:1780px;height:910px;border:14px solid #263039;border-block-width:23px;background:linear-gradient(135deg,#fff,#fbfbff);box-shadow:0 32px 55px #1c1e229c}
+.slide {position:absolute;inset:0;padding:70px 95px}
+.overview {display:grid;grid-template-columns:1.15fr 1fr;gap:70px;align-items:center}
+.opening {min-height:0;max-height:100%;overflow:hidden}
+.overview h2 {font-size:84px;line-height:1.02;margin-bottom:32px}
+.overview p {font:29px/1.44 var(--body);margin-bottom:32px;letter-spacing:-.02em}
+.overview small,.slide-credit {font-size:22px}
+.overview .topics {gap:10px}
+.overview .topics a {font-size:25px}
+.overview .plot output {font-size:23px}
+.reference {display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:35px}
+.slide-label {font-size:26px;padding-bottom:24px;border-bottom:2px solid #c5cbdb}
+.slide-body {display:grid;grid-template-columns:1fr 29%;gap:65px;min-height:0;align-items:center}
+.slide-body .scroll-copy {max-height:100%;font-size:30px}
+.slide-body h4 {font-size:52px;line-height:1.09;letter-spacing:-.04em;margin:15px 0 24px;text-wrap:pretty}
+.slide-body .date {font-size:23px}
+.slide-body .subheading,.slide-body .btn-thesis {font-size:27px}
+.slide-body article div+div {margin-top:15px}
+.slide-credit {color:#57637a}
+.slide-body .publication-art {display:block;width:100%;height:auto}
+.reference.series-2 {grid-template-rows:auto minmax(0,1fr);padding-bottom:160px}
+.series-2 .slide-body {grid-template-columns:55% 1fr}
+.series-2 .slide-body .date,.series-2 .slide-label {color:#b53f1a}
+.series-2 .slide-body h4 {font-size:48px}
+/* Keep the map and dates still on the screen while the talk text changes. */
+.talk-atlas {position:absolute;inset:0;pointer-events:none}
+.talk-atlas canvas {position:absolute;top:185px;right:95px;width:640px;aspect-ratio:4/3;border-radius:6px;border:1px solid #c5d6e0}
+.talk-years {position:absolute;left:95px;right:95px;bottom:52px;display:flex;justify-content:space-between;
+  background:linear-gradient(#99aeca,#99aeca) center 27px / calc(100% - 100px) 2px no-repeat;pointer-events:auto}
+.talk-years>div {position:relative;display:flex;justify-content:center;min-width:100px;padding-bottom:34px}
+.talk-years>div:after {content:attr(data-year);position:absolute;bottom:0;color:#455677;font:25px var(--mono)}
+.talk-years a {width:54px;height:56px;display:grid;place-items:center}
+.talk-years a:before {content:'';width:14px;height:14px;border:3px solid white;box-shadow:0 0 0 2px #47699e;background:#47699e;border-radius:50%}
+.talk-years a:is(:hover,:focus-visible,[aria-current]):before {width:21px;height:21px;box-shadow:0 0 0 3px #ed5428;background:#ed5428}
+.talk-years>div:has([aria-current]):after {color:#b53f1a;font-weight:700}
+.tour #world .chapter {
+  position:absolute;left:0;top:0;width:1200px;height:700px;min-height:0;
+  padding:68px 83px; margin:0;align-content:center;transform-origin:0 0;backface-visibility:hidden;
+  box-shadow:inset 0 18px 55px #4e291536,0 4px 22px #291b104d,0 0 0 8px #d4b28e;
+}
+.tour .chapter:after {content:"";position:absolute;bottom:0;left:-.5%;width:101%;height:22px;background:var(--grain),var(--oak)}
+.tour #world .plate {padding:34px;position:relative;align-self:center;top:0}
+.tour .plate h2 {font-size:51px}
+.tour .plate .legend {font-size:13px}
+.tour #world .content .volume>summary {height:76px;min-height:0}
+.tour #world .content .volume>summary b {font-size:23px}
+.tour #world .content .volume>summary:hover {transform:translateX(var(--shift)) scale(1.015)}
+.tour #world #data .volume>summary {height:112px}
+.tour #world .content {align-self:center}
+.tour #world .out>summary {visibility:hidden}
+.tour .out {background:#31291691;box-shadow:inset 0 0 23px #2c201878}
+.tour .catalog-label {font-size:14px}
+
+/* These planes are already at reading scale when the camera stops. */
+.fitted .display,.tour #world.fitted .chapter {container-type:size}
+.fitted .monitor {border-width:6px 6px 10px;border-radius:10px}
+.fitted .placard {border-width:4px}
+.fitted .projection {border-width:7px 5px}
+.fitted .research,.fitted .overview {grid-template-rows:minmax(0,1fr)}
+.fitted .research {grid-template-columns:39% minmax(0,1fr)}
+.fitted .chart {padding:10px 5%;align-items:center;min-height:0}
+.fitted .chart canvas,.fitted .overview canvas {
+  width:min(100%,max(90px,calc((100cqh - 85px)*1.5)));margin-inline:auto;flex:none
+}
+.fitted .chart figcaption {width:100%;margin-top:10px;padding-top:8px;font-size:13px;gap:4px 10px;flex-wrap:wrap}
+.fitted .research-copy {padding:clamp(10px,4cqh,32px) 3cqw;min-width:0}
+.fitted :is(.instrument-title,.slide-label) {font-size:clamp(12px,1.8cqw,15px);gap:8px;letter-spacing:.025em}
+.fitted :is(.instrument-title,.slide-label) span {flex:none}
+.fitted .instrument-title {margin-bottom:clamp(8px,2.4cqh,18px)}
+.fitted :is(.scroll-copy,.opening p) {font:clamp(16px,1.9cqw,19px)/1.44 var(--body);overflow-wrap:anywhere}
+.fitted .scroll-copy h3 {font-size:clamp(25px,3.8cqw,40px);margin-bottom:10px}
+.fitted :is(.scroll-copy .subheading,.btn-thesis,.aside-link) {font-size:clamp(15px,1.75cqw,17px);margin-bottom:10px}
+.fitted :is(.btn-thesis,.aside-link) {display:inline-block;margin-bottom:0;padding:4px 0}
+.fitted :is(.opening,.scroll-copy) a:focus-visible {outline-offset:-1px}
+.fitted .slide {padding:clamp(9px,4cqh,30px) 4cqw}
+.fitted .overview {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:3cqw}
+.fitted .opening {overflow-wrap:anywhere;padding-block:2px}
+.fitted .overview h2 {font-size:clamp(30px,5cqw,52px);margin-bottom:.4em}
+.fitted .overview small {font-size:13px;margin-bottom:10px}
+.fitted .overview p {margin-bottom:14px}
+.fitted .overview .topics {gap:4px}
+.fitted .overview .topics a {font-size:16px;line-height:1.4;padding-block:3px}
+.fitted .overview :is(.plot,figure) {margin:0;min-width:0}
+.fitted .overview .plot {width:fit-content;margin-inline:auto;max-width:100%}
+.fitted .overview .plot output {font-size:14px;bottom:0}
+.fitted .overview figure img {max-height:80cqh;object-fit:contain}
+.fitted .reference {gap:clamp(6px,2cqh,18px)}
+.fitted .slide-label {padding-bottom:clamp(5px,1.6cqh,12px);border-width:1px}
+.fitted .slide-body {grid-template-columns:minmax(0,1fr) 30%;grid-template-rows:minmax(0,1fr);gap:3cqw}
+.fitted .slide-body :is(h4,.date,.subheading) {margin:0 0 8px}
+.fitted .slide-body h4 {font-size:clamp(21px,3cqw,33px);line-height:1.12}
+.fitted .slide-body .date {font-size:13px}
+.fitted .slide-body article div+div {margin-top:8px}
+.fitted .slide-credit {font-size:11px}
+.fitted .publication-art {max-height:100%;object-fit:contain}
+.fitted .reference.series-2 {padding-bottom:66px}
+.fitted .series-2 .slide-body {grid-template-columns:minmax(0,1fr) 36%}
+.fitted .talk-atlas canvas {
+  right:4cqw;top:calc(50% - 10px);translate:0 -50%;
+  width:min(33cqw,calc((100cqh - 124px)*4/3))
+}
+.fitted .talk-years {
+  bottom:5px;left:4cqw;right:4cqw;overflow-x:auto;overscroll-behavior-x:contain;
+  background:none;scrollbar-width:thin;
+  mask-image:linear-gradient(to right,transparent,black var(--left,0px),black calc(100% - var(--right,0px)),transparent)
+}
+.fitted .talk-years.later {--left:22px}
+.fitted .talk-years.earlier {--right:22px}
+.fitted .talk-years>div {min-width:45px;padding-bottom:17px;flex:none}
+.fitted .talk-years>div:before {content:"";position:absolute;inset:16px 0 auto;height:1px;background:#99aeca}
+.fitted .talk-years>div:after {font-size:13px}
+.fitted .talk-years a {width:32px;height:32px;position:relative;outline-offset:-3px;flex:none}
+.fitted .talk-years a:before {width:7px;height:7px;border-width:2px}
+.fitted .talk-years a:is(:hover,:focus-visible,[aria-current]):before {width:11px;height:11px;box-shadow:0 0 0 2px #ed5428}
+
+.tour #world.fitted .chapter {padding:20px 4vw;grid-template-columns:39% 57%}
+.tour #world.fitted .plate {padding:clamp(12px,2cqw,24px)}
+.fitted .plate h2 {font-size:clamp(22px,3.6cqw,40px);overflow-wrap:anywhere}
+.fitted .plate canvas {margin:12px auto;width:min(100%,47cqh)}
+.fitted .plate small,.fitted .catalog-label {font-size:13px;margin-bottom:10px}
+.fitted .plate .legend {font-size:12px;padding-top:6px;flex-wrap:wrap}
+.tour #world.fitted .content .volume>summary {height:clamp(42px,15cqh,78px);padding:4px 0}
+.tour #world.fitted .content .volume>summary b {font-size:clamp(16px,2.35cqw,21px)}
+.fitted .volume>summary span {font-size:13px}
+
+/* Stack artwork and text on tall screens. Only the text travels while reading. */
+.stacked .research {grid-template-columns:100%;grid-template-rows:35% minmax(0,1fr)}
+.stacked .chart {padding:8px 5%}
+.stacked .chart canvas {width:min(100%,calc((35cqh - 63px)*1.5))}
+.stacked .chart figcaption {font-size:12px;line-height:1.2;margin-top:6px;padding-top:5px}
+.stacked .research-copy {padding:2.4cqh 5cqw}
+.stacked .slide {padding:2.5cqh 5cqw}
+.stacked .overview {grid-template-columns:100%;grid-template-rows:30% minmax(0,1fr);gap:2cqh}
+.stacked .overview :is(figure,.plot) {grid-row:1}
+.stacked .overview figure img {max-height:27cqh}
+.stacked .overview canvas {width:min(90cqw,41cqh)}
+.stacked .overview .topics a {font-size:15px}
+.stacked .slide-body {grid-template-columns:100%;grid-template-rows:minmax(0,27%) minmax(0,1fr);gap:2cqh}
+.stacked .publication-art {grid-row:1;width:auto;height:100%;max-width:100%;justify-self:center}
+.stacked .series-2 .slide-label {height:40px;padding-bottom:5px;align-items:center}
+.stacked .series-2 .slide-body {grid-template-columns:100%;grid-template-rows:minmax(0,1fr);padding-top:calc(28.5cqh + 14px)}
+.stacked .talk-atlas canvas {top:calc(4.5cqh + 40px);right:50%;translate:50% 0;width:min(88cqw,38cqh)}
+.tour #world.fitted.stacked .chapter {grid-template-columns:100%;padding:24px 4vw;gap:2vh}
+.stacked .plate canvas {width:min(100%,28cqh)}
+.tour #world.stacked .content .volume>summary {height:clamp(46px,8cqh,66px)}
+
+@media (max-height:520px) and (orientation:landscape) {
+  .fitted .slide {padding-inline:3cqw}
+  .fitted :is(.opening p,.scroll-copy) {font-size:15px;line-height:1.36}
+  .fitted .chart figcaption {font-size:12px}
+  .fitted .overview h2 {font-size:26px}
+  .fitted .slide-credit {font-size:10px}
+  .fitted .reference.series-2 {padding-bottom:58px}
+  .fitted .talk-atlas canvas {right:19%;translate:50% -50%;width:min(33cqw,calc((100cqh - 104px)*4/3))}
+  .fitted .plate small,.fitted .catalog-label {font-size:12px;margin-bottom:6px}
+  .fitted .plate canvas {width:min(100%,43cqh);margin:4px auto}
+  .fitted .plate h2 {font-size:22px}
+  .tour #world.fitted .content .volume>summary {height:17cqh}
+}
+@container (max-height:190px) {
+  .fitted .reference {padding-block:5px;gap:4px}
+  .fitted .slide-label {font-size:11px;padding-bottom:3px}
+  .fitted .reference.series-2 {padding-bottom:48px}
+  .fitted .talk-atlas canvas {width:calc((100cqh - 78px)*4/3)}
+  .fitted .talk-years {bottom:2px}
+  .fitted .talk-years>div {padding-bottom:14px}
+  .fitted .talk-years>div:before {top:13px}
+  .fitted .talk-years a {height:26px}
+  .fitted .talk-years>div:after {font-size:12px}
+}
+
+/* A rigid page block, an outward-facing spine and a cover hinged on its left edge. */
+#reader {
+  position:fixed;inset:var(--bar) 0 0;z-index:5;pointer-events:none;
+  background:rgb(12 18 29 / var(--shade,0));color:var(--text);
+}
+#reader:not([inert]) {pointer-events:auto}
+.rig,.block,.hinge,.fore-edge,.paper-edge,.spine,.board,.title-page,.pages {position:absolute}
+.rig {top:calc(50% - 6px);left:50%;width:0;height:0;transform-style:preserve-3d}
+.block,.hinge {width:var(--w);height:var(--h);top:calc(-.5 * var(--h));left:0;transform-style:preserve-3d}
+.hinge {left:calc(-1 * var(--w));transform-origin:right center}
+.pages,.title-page,.board {
+  inset:0;backface-visibility:hidden;border-radius:0 3px 3px 0;
+  background:var(--stock);box-shadow:inset 0 0 6px #2221,0 0 0 4px var(--cloth),0 5px 0 2px #c0c3c4,0 8px 0 2px #eeeee9,0 11px 0 4px var(--cloth),0 20px 34px #07111b5c;
+}
+.board {
+  transform:rotateY(180deg);overflow:hidden;
+  color:var(--type);background:var(--grain),linear-gradient(90deg,#0002,transparent 2.8%,#1113 4%,#fff2 4.5%,transparent 6%),var(--cloth);
+}
+.fore-edge,.paper-edge {backface-visibility:hidden}
+.fore-edge {width:var(--d);height:100%;left:100%;transform-origin:left;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#c1c4c6,#f3f4f4 2px,#e6e5e3 4px)}
+.paper-edge {width:100%;height:var(--d);top:0;transform-origin:top;transform:rotateX(-90deg);background:repeating-linear-gradient(#bcbfc3,#f1f0ee 2px)}
+.spine {
+  width:var(--h);height:var(--d);top:50%;left:0;
+  transform:translate3d(-50%,-50%,calc(-.5 * var(--d))) rotateY(-90deg) rotateZ(90deg);
+  backface-visibility:hidden;font-size:calc(var(--d)*.3);
+}
+@media print {
+  .tour #aisle,.tour .hero,.tour #reader,.visit-note {display:none}
+}
+
+
+

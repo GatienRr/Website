@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-260 -230 520 460">
+
+<g fill="none" stroke="#c75028">
+<g id="mesh" stroke-width=".79" opacity=".8">
+<ellipse rx="230" ry="115" transform="rotate(-47)"/>
+<ellipse rx="228.65" ry="116.4" transform="rotate(-44)"/>
+<ellipse rx="227.3" ry="117.8" transform="rotate(-41)"/>
+<ellipse rx="225.95" ry="119.2" transform="rotate(-38)"/>
+<ellipse rx="224.6" ry="120.6" transform="rotate(-35)"/>
+<ellipse rx="223.25" ry="122" transform="rotate(-32)"/>
+<ellipse rx="221.9" ry="123.4" transform="rotate(-29)"/>
+<ellipse rx="220.55" ry="124.8" transform="rotate(-26)"/>
+<ellipse rx="219.2" ry="126.2" transform="rotate(-23)"/>
+<ellipse rx="217.85" ry="127.6" transform="rotate(-20)"/>
+<ellipse rx="216.5" ry="129" transform="rotate(-17)"/>
+<ellipse rx="215.15" ry="130.4" transform="rotate(-14)"/>
+<ellipse rx="213.8" ry="131.8" transform="rotate(-11)"/>
+<ellipse rx="212.45" ry="133.2" transform="rotate(-8)"/>
+<ellipse rx="211.1" ry="134.6" transform="rotate(-5)"/>
+<ellipse rx="209.75" ry="136" transform="rotate(-2)"/>
+<ellipse rx="208.4" ry="137.4" transform="rotate(1)"/>
+<ellipse rx="207.05" ry="138.8" transform="rotate(4)"/>
+<ellipse rx="205.7" ry="140.2" transform="rotate(7)"/>
+<ellipse rx="204.35" ry="141.6" transform="rotate(10)"/>
+<ellipse rx="203" ry="143" transform="rotate(13)"/>
+<ellipse rx="201.65" ry="144.4" transform="rotate(16)"/>
+<ellipse rx="200.3" ry="145.8" transform="rotate(19)"/>
+<ellipse rx="198.95" ry="147.2" transform="rotate(22)"/>
+<ellipse rx="197.6" ry="148.6" transform="rotate(25)"/>
+<ellipse rx="196.25" ry="150" transform="rotate(28)"/>
+<ellipse rx="194.9" ry="151.4" transform="rotate(31)"/>
+<ellipse rx="193.55" ry="152.8" transform="rotate(34)"/>
+<ellipse rx="192.2" ry="154.2" transform="rotate(37)"/>
+<ellipse rx="190.85" ry="155.6" transform="rotate(40)"/>
+<ellipse rx="189.5" ry="157" transform="rotate(43)"/>
+<ellipse rx="188.15" ry="158.4" transform="rotate(46)"/>
+<ellipse rx="186.8" ry="159.8" transform="rotate(49)"/>
+<ellipse rx="185.45" ry="161.2" transform="rotate(52)"/>
+<ellipse rx="184.1" ry="162.6" transform="rotate(55)"/>
+<ellipse rx="182.75" ry="164" transform="rotate(58)"/>
+<ellipse rx="181.4" ry="165.4" transform="rotate(61)"/>
+<ellipse rx="180.05" ry="166.8" transform="rotate(64)"/>
+</g>
+<circle r="207" stroke-dasharray="2 5" stroke-width=".9"/>
+<ellipse rx="255" ry="105" transform="rotate(-24)" stroke-width="1"/>
+<path d="M-245 0H245M0-226V226" stroke-width=".6" stroke-dasharray="4 4"/>
+<path d="M-224-113h14m-7-7v14M190 122h14m-7-7v14M-5-207H5M-5 207H5"/>
+</g>
+<circle fill="#c75028" cx="233" cy="-104" r="6"/>
+<g id="nodes" fill="#c75028"><circle cx="-207" r="4"/><circle cx="-139" cy="153" r="6"/><circle cx="93" cy="-185" r="3.5"/></g>
+</svg>

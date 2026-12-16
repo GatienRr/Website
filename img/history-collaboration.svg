@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none">
+  <title>Many contributors, one open book</title>
+  <defs>
+    <g id="pages" stroke-linecap="round">
+      <path d="M240 244Q137 202 8 236v-14q119-41 232 22" fill="#172c41"/>
+      <path d="M240 244Q147 174 23 203v-13q128-29 217 54" fill="currentColor"/>
+      <path d="M240 244Q159 150 45 169v-13q113-20 195 88" fill="#172c41"/>
+      <path d="M240 244Q181 135 75 131v-13q111 7 165 126" fill="currentColor"/>
+      <path d="M240 244Q203 118 112 94V80q87 22 128 164" fill="#172c41"/>
+      <path d="M240 244Q230 137 160 62" stroke="currentColor" stroke-width="8"/>
+      <path d="M240 244V41" stroke="#172c41" stroke-width="6"/>
+      <g fill="#f6eece" stroke-width="6">
+        <circle cx="24" cy="196" r="11" stroke="currentColor"/>
+        <circle cx="46" cy="163" r="9" stroke="#172c41"/>
+        <circle cx="75" cy="125" r="12" stroke="currentColor"/>
+        <circle cx="113" cy="87" r="10" stroke="#172c41"/>
+        <circle cx="159" cy="61" r="12" stroke="currentColor"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M24 196Q86 39 240 37q154 2 216 159" stroke="#172c41" stroke-width="2" stroke-dasharray="3 7"/>
+  <use href="#pages" color="#e75127"/>
+  <use href="#pages" color="#204dba" transform="translate(480) scale(-1 1)"/>
+  <circle cx="240" cy="37" r="21" fill="#172c41"/>
+  <path d="M229 37h22m-11-11v22" stroke="#f6eece" stroke-width="5"/>
+  <circle cx="240" cy="244" r="16" fill="#172c41"/>
+  <circle cx="240" cy="244" r="6" fill="#f6eece"/>
+</svg>

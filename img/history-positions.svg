@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+  <title>Academic appointments in France, a university and a staff register</title>
+  <defs>
+    <pattern id="register" width="56" height="32" x="195" y="46" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V32" fill="none" stroke="#ad402e" stroke-width="2.2" opacity=".6"/>
+    </pattern>
+    <g id="pillar">
+      <path d="M1 0h32v9H1zM6 13h22l2 105H4zM1 122h32v8H1z" fill="#192d47"/>
+      <path d="M21 13h7l2 105h-9z" fill="#ad402e"/>
+    </g>
+  </defs>
+  <!-- Tabbed personnel cards, with each career moving between rows. -->
+  <path d="M137 177V37h119l13-16h82l13 16h90v140" fill="#ad402e"/>
+  <path d="M152 221V48h193l13-17h92l14 17h15v173" fill="#fff3dc"/>
+  <path d="M153 48h326v173H153z" fill="url(#register)"/>
+  <g stroke="#ad402e" stroke-width="6" fill="none">
+    <path d="M183 190h124v-64h56V94h88"/>
+    <path d="M277 62h87" stroke-width="4"/>
+  </g>
+  <path d="M180 94h71v64h168v-32h32" fill="none" stroke="#192d47" stroke-width="5"/>
+  <g fill="#ad402e">
+    <circle cx="307" cy="126" r="9"/><circle cx="363" cy="94" r="9"/><circle cx="451" cy="94" r="9"/>
+  </g>
+  <g fill="#192d47">
+    <circle cx="251" cy="158" r="9"/><circle cx="419" cy="126" r="9"/><circle cx="451" cy="126" r="9"/>
+    <path d="M116 9h4v60h-4zM120 10h16v26h-16z"/>
+  </g>
+  <path fill="#fff3dc" d="M136 10h16v26h-16z"/>
+  <path fill="#ad402e" d="M152 10h16v26h-16z"/>
+  <path d="M1 105L118 48l117 57v141H1z" fill="#fff3dc"/>
+  <path d="M1 105L118 48l117 57zM1 109h234v7H1zM1 247h478v9H1z" fill="#192d47"/>
+  <path d="M46 96l72-35 72 35z" fill="#ad402e"/>
+  <circle cx="118" cy="82" r="9" fill="#fff3dc"/>
+  <g transform="translate(9 120) scale(1 .94)">
+    <use href="#pillar"/>
+    <use href="#pillar" x="46"/>
+    <use href="#pillar" x="92"/>
+    <use href="#pillar" x="138"/>
+    <use href="#pillar" x="184"/>
+  </g>
+  <path d="M243 225h236v17H243z" fill="#ad402e"/>
+</svg>

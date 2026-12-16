@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none">
+  <title>From geometry to a chronology, 2016–2021</title>
+  <defs>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse">
+      <path d="M0 23V0H23" stroke="#ffe1b9" stroke-width="1.5" opacity=".38"/>
+    </pattern>
+    <pattern id="ruler" width="11.5" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 0v12" stroke="#ffdfae" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+  <path fill="url(#grid)" d="M0 3h480v206H0z"/>
+  <g stroke="#ffdeb4" stroke-width="1.5">
+    <circle cx="130" cy="122" r="115"/>
+    <circle cx="130" cy="122" r="87"/>
+    <path d="M15 122h230M130 7v230M15 122L188 22v200Z" stroke-dasharray="5 6"/>
+  </g>
+  <path d="M68 219a115 115 0 0 1 124-194l-62 97z" fill="#ffb28e"/>
+  <path d="M130 122l62-97a115 115 0 0 1 53 97z" fill="#ffead2"/>
+  <path d="M130 122V7M15 122h230" stroke="#be3d26" stroke-width="1.5"/>
+  <path d="M130 122A194 194 0 0 1 427 65M130 122l248 86M130 122l306-53"
+        stroke="#ffeacb" stroke-width="2"/>
+  <path d="M130 122A194 194 0 0 1 427 65" stroke="#ffeacb" stroke-width="11" stroke-dasharray="1 9"/>
+  <path d="M0 208h480v16H0z" fill="url(#ruler)"/>
+  <path d="M0 208h480" stroke="#ffeacb" stroke-width="3"/>
+  <g fill="#17283c">
+    <path d="M154 208l90-161 14 8-89 149zM360 204L271 55l14-8 90 161z"/>
+    <rect x="257" y="6" width="15" height="40" rx="4"/>
+    <circle cx="264.5" cy="48" r="24"/>
+    <path d="M190 117h149v8H190zM260 108h9v26h-9z"/>
+    <circle cx="130" cy="122" r="8"/>
+  </g>
+  <g fill="#fff2d6">
+    <circle cx="264.5" cy="48" r="10"/>
+    <circle cx="154" cy="208" r="8"/>
+    <circle cx="375" cy="208" r="8"/>
+    <path d="M430 200h18v16h-18z" transform="rotate(45 439 208)"/>
+    <g font-family="Consolas,monospace" font-size="21" text-anchor="middle" letter-spacing="2">
+      <text x="154" y="255">2016</text>
+      <text x="375" y="255">2021</text>
+    </g>
+  </g>
+</svg>

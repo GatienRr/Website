@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 350">
+  <circle cx="309" cy="147" r="111" fill="#ff582f"/>
+  <g fill="#244cde" stroke="#f8f8f4" stroke-width="3">
+    <path d="M-5 364v-65l141 -47v112Z"/>
+    <path d="M25 364v-75l139 -50v125Z"/>
+    <path d="M55 364v-85l137 -53v138Z"/>
+    <path d="M85 364v-95l135 -56v151Z"/>
+    <path d="M115 364v-105l133 -59v164Z"/>
+    <path d="M145 364v-115l131 -62v177Z"/>
+    <path d="M175 364v-125l129 -65v190Z"/>
+    <path d="M205 364v-135l127 -68v203Z"/>
+    <path d="M235 364v-145l125 -71v216Z"/>
+    <path d="M265 364v-155l123 -74v229Z"/>
+    <path d="M295 364v-165l121 -77v242Z"/>
+    <path d="M325 364v-175l119 -80v255Z"/>
+    <path d="M355 364v-185l117 -83v268Z"/>
+    <path d="M385 364v-195l115 -86v281Z"/>
+    <path d="M415 364v-205l113 -89v294Z"/>
+  </g>
+</svg>
