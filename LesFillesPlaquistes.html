@@ -113,6 +113,12 @@ dialog::backdrop {background:rgb(21 18 17 / .82)}
 #lecteur iframe {display:block;border:0;margin:auto;max-height:calc(96dvh - 8.5rem)}
 #original {display:block;padding:.8rem 1rem;text-align:center}
 body:has(dialog[open]) {overflow:hidden}
+.publication {display:flex;flex-direction:column;min-width:0}
+.jobs button {flex:1;width:100%}
+.sources {display:flex;gap:.45rem 1rem;flex-wrap:wrap;font-size:.94rem;margin-top:.7rem}
+.duo button {text-align:left;font-weight:bold}
+.duo .sources a {color:var(--paper)}
+#original {font-weight:bold;background:var(--yellow)}
 </style>
 </head><body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -134,32 +140,37 @@ body:has(dialog[open]) {overflow:hidden}
     <p class="label">Dans nos vidéos et nos photos</p>
     <h2>On vous montre&#8239;?</h2>
     <p class="privacy">En ouvrant un média, vous autorisez TikTok ou Facebook à charger ce contenu et à utiliser ses cookies. Fermez le lecteur pour le déconnecter.</p><div class="jobs">
-      <button type="button" data-media="https://www.tiktok.com/@daashaa0112/video/7709926909500607776">
+      <div class="publication"><button type="button" data-media="https://www.tiktok.com/@lesfillesplaquistes/video/7709926909500607776">
         <span class="sketch cornice" aria-hidden="true"></span>
         <strong>Une corniche en placo</strong>
         <span>Le petit décroché qui change la ligne du plafond. On vous montre comment on le crée.</span>
         <u>Lire ici · TikTok</u>
       </button>
-      <button type="button" data-media="https://www.facebook.com/photo/?fbid=122183292704176811&amp;set=pb.61555304357520.-2207520000">
+        <div class="sources"><a href="https://www.tiktok.com/@lesfillesplaquistes/video/7709926909500607776" target="_blank" rel="noopener noreferrer">Ouvrir sur TikTok</a><a href="https://www.facebook.com/reel/1579086847571337/" target="_blank" rel="noopener noreferrer">Version Facebook</a></div></div>
+      <div class="publication"><button type="button" data-media="https://www.facebook.com/photo/?fbid=122183292704176811&amp;set=pb.61555304357520.-2207520000">
         <span class="sketch arch" aria-hidden="true"></span>
         <strong>Un arrondi dans le mur</strong>
         <span>Regardez le haut de l’ouverture. Là, on a laissé de côté les angles droits.</span>
         <u>Afficher ici · Facebook</u>
       </button>
-      <button type="button" data-media="https://www.facebook.com/reel/1787204035752305/">
+        <div class="sources"><a href="https://www.facebook.com/photo/?fbid=122183292704176811&amp;set=pb.61555304357520.-2207520000" target="_blank" rel="noopener noreferrer">Ouvrir sur Facebook</a></div></div>
+      <div class="publication"><button type="button" data-media="https://www.facebook.com/reel/1787204035752305/">
         <span class="sketch ceiling" aria-hidden="true"></span>
         <strong>Un plafond autoportant</strong>
         <span>Avant de fermer avec les plaques, on vous emmène voir ce qui se passe au-dessus de vos têtes.</span>
         <u>Lire ici · Facebook</u>
       </button>
+        <div class="sources"><a href="https://www.facebook.com/reel/1787204035752305/" target="_blank" rel="noopener noreferrer">Ouvrir sur Facebook</a></div></div>
     </div>
   </section>
   <section id="metier" class="duo split">
     <div><p class="label">Sharon &amp; Danaé</p><h2>Une journée<br>avec nous.</h2></div>
     <div><p>On a découvert la plâtrerie pendant le Covid. On s’est formées, puis on a lancé Les filles plaquistes à Strasbourg.</p>
     <p>Sur nos réseaux, vous nous voyez monter une contre-cloison, poser les plaques ou tirer les bandes. Et les jours où la visseuse nous lâche ? Ça aussi, on le filme.</p>
-    <p class="privacy">En lançant la vidéo, vous autorisez le réseau indiqué à charger son lecteur et à utiliser ses cookies.</p><button type="button" data-media="https://www.tiktok.com/@daashaa0112/video/7345176605108489505">Une journée sur le chantier · TikTok</button>
-    <button type="button" data-media="https://www.facebook.com/reel/2215313192377761/">Le coup de la visseuse · Facebook</button></div>
+    <p class="privacy">En lançant la vidéo, vous autorisez le réseau indiqué à charger son lecteur et à utiliser ses cookies.</p><div class="publication"><button type="button" data-media="https://www.tiktok.com/@lesfillesplaquistes/video/7345176605108489505">Une journée sur le chantier · TikTok</button>
+        <div class="sources"><a href="https://www.tiktok.com/@lesfillesplaquistes/video/7345176605108489505" target="_blank" rel="noopener noreferrer">Ouvrir sur TikTok</a></div></div>
+    <div class="publication"><button type="button" data-media="https://www.facebook.com/reel/2215313192377761/">Le coup de la visseuse · Facebook</button>
+        <div class="sources"><a href="https://www.facebook.com/reel/2215313192377761/" target="_blank" rel="noopener noreferrer">Ouvrir sur Facebook</a></div></div></div>
   </section>
   <section id="contact" class="split">
     <div><p class="label">Demande de devis</p><h2>Et chez vous&#8239;?</h2>
@@ -180,7 +191,7 @@ body:has(dialog[open]) {overflow:hidden}
 </dialog>
 <footer><span>Les filles plaquistes · Maquette de démonstration</span>
   <a href="https://www.facebook.com/p/Les-filles-Plaquistes-61555304357520/" target="_blank" rel="noopener noreferrer">Facebook</a>
-  <a href="https://www.tiktok.com/@daashaa0112" target="_blank" rel="noopener noreferrer">TikTok</a>
+  <a href="https://www.tiktok.com/@lesfillesplaquistes" target="_blank" rel="noopener noreferrer">TikTok</a>
   <details><summary>Mentions légales</summary><p>Proposition indépendante de Gatien Ricotier. Illustration originale générée avec ImageGen. Les publications liées restent sur les comptes de leurs auteurs. Éditeur et hébergeur à confirmer avant publication officielle. Le formulaire ne transmet ni ne conserve de demande.</p></details>
 </footer><script>const form = document.querySelector('#devis');
 const status = document.querySelector('#confirmation');
@@ -203,11 +214,12 @@ function openMedia(button) {
   const isTikTok = post.hostname === 'www.tiktok.com';
   const frame = document.createElement('iframe');
   frame.title = title;
-  frame.referrerPolicy = 'no-referrer';
+  frame.referrerPolicy = 'origin';
   frame.allowFullscreen = true;
   frame.allow = 'autoplay; fullscreen; picture-in-picture';
   document.querySelector('#titre-media').textContent = title;
   original.href = post.href;
+  original.textContent = isTikTok ? 'Ouvrir directement sur TikTok' : 'Ouvrir directement sur Facebook';
   original.target = '_blank';
   dialog.showModal();
   const width = Math.min(dialog.clientWidth, Math.max(isPhoto ? 350 : 220, Math.floor((window.innerHeight - 145) * 9 / 16)));
@@ -215,7 +227,7 @@ function openMedia(button) {
   frame.height = isPhoto ? 690 : Math.ceil(width * 16 / 9);
   if (isTikTok) {
     const id = post.pathname.split('/').pop();
-    frame.src = 'https://www.tiktok.com/player/v1/' + id + '?autoplay=1&controls=1&rel=0';
+    frame.src = 'https://www.tiktok.com/player/v1/' + id + '?autoplay=0&controls=1&rel=0';
   } else {
     const plugin = isPhoto ? 'post' : 'video';
     const url = new URL('https://www.facebook.com/plugins/' + plugin + '.php');
