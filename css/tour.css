@@ -2,6 +2,8 @@
 .tour {overflow-x:hidden;overflow-x:clip;overflow-anchor:none;scroll-snap-type:y mandatory;scroll-padding-top:0}
 .snap-rail {position:absolute;top:0;left:0;width:1px;height:0;pointer-events:none}
 .snap-rail i {position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+/* Until the scripts mount the tour, show the opening view only. */
+.booting main>section:not(#apropos),.booting #apropos>:not(.hero),.booting footer {visibility:hidden}
 .tour body {height:var(--track);background:#d9d6d0}
 .tour header {position:fixed;inset:0 0 auto;z-index:10}
 .tour main {overflow:visible}

@@ -59,6 +59,7 @@ function travel(path,t){
   drawStrasbourg(skyline);
   const drawAisle=libraryBackdrop(stage);
   root.classList.add('tour');
+  root.classList.remove('booting');
   const {computer,projection,drawTalks,layout}=mountExhibits(world,stage);
   const [about,data,health,archiveScene,talks]=scenes;
   const showProjectionNav=tourNavigation.projectionBar(talks.items);
