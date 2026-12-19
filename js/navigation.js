@@ -9,13 +9,15 @@ const tourNavigation=(()=>{
   const list=document.querySelector('#publication-links');
   const links=[...list.querySelectorAll('a')];
   let centers=[],section=0,progress=0;
-  function locate(i,p){
+  function locate(i,p,redraw){
+    if(!redraw && i===section && p===progress)return;
+    const moved=redraw || i!==section;
     section=i;
     progress=p;
     const x=centers[i]+p*((centers[i+1]??centers[i])-centers[i]);
     distance.setAttribute('width',x);
     traveller.setAttribute('cx',x);
-    chapterLinks.forEach((link,index)=>{
+    if(moved)chapterLinks.forEach((link,index)=>{
       link.classList.toggle('passed',index<i);
       if(index===i)link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
@@ -42,7 +44,7 @@ const tourNavigation=(()=>{
       if(!k)path.classList.add('axis');
       traces.append(path);
     }
-    locate(section,progress);
+    locate(section,progress,true);
   }
   new ResizeObserver(draw).observe(menu);
   draw();

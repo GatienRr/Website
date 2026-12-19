@@ -1,15 +1,17 @@
 #aisle, #reader[hidden] {display:none}
-.tour {overflow-x:clip;overflow-anchor:none}
-.tour body {height:var(--track)}
+.tour {overflow-x:hidden;overflow-x:clip;overflow-anchor:none;scroll-snap-type:y mandatory;scroll-padding-top:0}
+.snap-rail {position:absolute;top:0;left:0;width:1px;height:0;pointer-events:none}
+.snap-rail i {position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+.tour body {height:var(--track);background:#d9d6d0}
 .tour header {position:fixed;inset:0 0 auto;z-index:10}
 .tour main {overflow:visible}
 /* A fragment link must never scroll the exhibits away from the fixed backdrop. */
-.tour #aisle {display:block;position:fixed;inset:var(--bar) 0 0;overflow:clip;perspective:var(--focus);perspective-origin:50% 50%}
-.environment {display:block;position:fixed;top:var(--bar);left:0;width:100%;height:calc(100% - var(--bar));pointer-events:none}
+.tour #aisle {display:block;position:fixed;inset:var(--bar) 0 auto;height:var(--stage,calc(100% - var(--bar)));overflow:hidden;overflow:clip;perspective:var(--focus);perspective-origin:50% 50%}
+.environment {display:block;position:fixed;top:var(--bar);left:0;width:100%;height:var(--stage,calc(100% - var(--bar)));pointer-events:none}
 #world {position:absolute;width:0;height:0;top:50%;left:50%;transform-style:preserve-3d;will-change:transform}
 .vignette {position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,#292b3005 80%,#09112c1f 105%)}
 .skyline {display:none}
-.tour .hero {position:fixed;inset:var(--bar) 0 0;z-index:2;min-height:0;pointer-events:none;overflow:hidden;background:#d6e7f2}
+.tour .hero {position:fixed;inset:var(--bar) 0 auto;height:var(--stage,calc(100% - var(--bar)));z-index:2;min-height:0;pointer-events:none;overflow:hidden;background:#d6e7f2}
 .tour .hero[hidden] {display:none}
 .tour .skyline {display:block;position:absolute;top:0;left:0;transform-origin:0 0;width:2000px;height:1500px}
 .tour .frontispiece {position:absolute;inset:0 auto 0 0;margin:0;width:58%;pointer-events:auto;
@@ -19,15 +21,14 @@
 .tour .portrait {position:relative;grid-column:2;grid-row:1;width:100%;right:auto;top:auto;margin-top:1%;aspect-ratio:4/5}
 .tour .intro {display:contents}
 .tour .intro>*,.tour .explore {opacity:var(--titles,1)}
-.tour .location {grid-area:1/1;align-self:start;margin:0;font:500 min(2.35cqw,2vh) var(--mono);letter-spacing:.08em}
-.tour h1 {grid-area:1/1;margin-top:min(7cqw,6vh);font-size:min(17cqw,13vh)}
+.tour .location {grid-area:1/1;align-self:start;margin:0;font:500 min(calc(2.35*var(--cw)),2vh) var(--mono);letter-spacing:.08em}
+.tour h1 {grid-area:1/1;margin-top:min(calc(7*var(--cw)),6vh);font-size:min(calc(17*var(--cw)),13vh)}
 .tour .role,.tour .contact,.tour .explore {grid-column:1/-1}
-.tour .role {font-size:clamp(18px,min(3.75cqw,2.72vh),29px);max-width:28em;margin:min(6cqw,5vh) 0 min(4.5cqw,3.8vh)}
-.tour .explore {justify-self:start;margin-top:min(8cqw,7vh)}
+.tour .role {font-size:clamp(18px,min(calc(3.75*var(--cw)),2.72vh),29px);max-width:28em;margin:min(calc(6*var(--cw)),5vh) 0 min(calc(4.5*var(--cw)),3.8vh)}
+.tour .explore {justify-self:start;margin-top:min(calc(8*var(--cw)),7vh)}
 .tour footer.wrap {position:fixed;bottom:0;left:0;z-index:1;right:0;padding:14px 5%;line-height:1.45}
 .tour footer p {margin:0}
 .tour footer p:not(.last-update) {display:inline;margin-right:1em}
-.visit-note {position:absolute;z-index:2;bottom:3.2vh;left:50%;translate:-50% 0;pointer-events:none;color:white;font:16px var(--body);background:#15202ded;padding:12px 22px;white-space:nowrap}
 
 .caption-rail {position:absolute;inset:0;pointer-events:none}
 .story {position:absolute;bottom:4.5%;left:50%;translate:-50% 0;width:min(48vw,740px);background:#fffef9fa;
@@ -35,24 +36,22 @@
 .story:before {content:'';position:absolute;top:0;left:0;width:13%;height:5px;background:var(--accent)}
 .story h3 {font-size:clamp(34px,4.85vh,64px);margin:0 0 .36em}
 .story p {font:clamp(16px,2.12vh,22px)/1.46 var(--body);margin:0}
-.cue {font:600 clamp(14px,1.8vh,19px) var(--body);color:var(--accent);margin-top:1em}
 .story:nth-child(2) {left:auto;right:4%;translate:0;width:min(39vw,590px)}
 .story:nth-child(3) {left:4%;translate:0;width:min(39vw,590px)}
-.story:nth-child(2) .cue {text-align:right}
 
 @media (max-width:1060px) {
   .tour .frontispiece {width:62%}
   .tour .jacket {padding:0 6%}
-  .tour .location {font-size:clamp(10px,3cqw,14px)}
-  .tour h1 {margin-top:max(26px,7cqw)}
+  .tour .location {font-size:clamp(10px,calc(3*var(--cw)),14px)}
+  .tour h1 {margin-top:max(26px,calc(7*var(--cw)))}
   .story,.story:nth-child(2),.story:nth-child(3) {width:min(92%,550px);padding:20px 24px}
 }
 @media (max-width:700px) and (orientation:portrait) {
   .tour .frontispiece {inset:0 0 auto;width:100%;clip-path:inset(0 0 var(--trim,0%) 0)}
   .tour .jacket {height:auto;padding:clamp(18px,4svh,48px) 6%;grid-template-columns:minmax(0,1fr) 30%}
   .tour .portrait {align-self:center;max-width:15svh}
-  .tour .location {letter-spacing:.045em;font-size:clamp(10px,3.35cqw,14px)}
-  .tour h1 {font-size:min(17cqw,8svh)}
+  .tour .location {letter-spacing:.045em;font-size:clamp(10px,calc(3.35*var(--cw)),14px)}
+  .tour h1 {font-size:min(calc(17*var(--cw)),8svh)}
   .tour .role {font-size:clamp(16px,4.6vw,20px);line-height:1.4;margin:2.5svh 0 1svh}
   .tour .explore {margin-top:2svh;padding:13px 20px}
   .story,.story:nth-child(2),.story:nth-child(3) {bottom:3%;padding:20px}
@@ -64,7 +63,7 @@
   .tour .jacket {padding:0 5%;grid-template-columns:1fr 25%}
   .tour .portrait {max-width:22svh;justify-self:end}
   .tour .location {font-size:11px}
-  .tour h1 {margin-top:22px;font-size:min(15cqw,11vh)}
+  .tour h1 {margin-top:22px;font-size:min(calc(15*var(--cw)),11vh)}
   .tour .role {font-size:clamp(14px,4.2vh,17px);line-height:1.32;margin:3vh 0 1vh;max-width:none}
   .tour .contact {column-gap:12px}
   .tour .contact a {font-size:14px;min-height:32px}
@@ -73,11 +72,9 @@
   .story,.story:nth-child(2),.story:nth-child(3) {padding:14px 20px;width:min(92%,580px)}
   .story h3 {font-size:24px}
   .story p {font-size:15px;line-height:1.33}
-  .cue {margin-top:.5em}
 }
 @media (max-width:980px), (max-height:590px) {
   .tour footer.wrap {width:100%;padding:10px 4%;font-size:14px;line-height:1.4}
-  .visit-note {padding:8px 14px;font-size:14px}
 }
 @media (max-width:649px) {
   .tour footer.wrap {font-size:13px;line-height:1.35}
@@ -109,6 +106,12 @@
 .scroll-copy h3 a:after {content:' ↗';font-size:.62em;color:var(--accent);vertical-align:top}
 .scroll-copy h3 a:hover {color:var(--accent)}
 .aside-link {display:inline-block;margin-top:14px;font-size:18px}
+.lightbox {border:0;padding:0;background:none;overflow:visible;max-width:min(92vw,900px);max-height:none}
+.lightbox::backdrop {background:#0c121dd9}
+.lightbox img {display:block;max-width:100%;max-height:82vh;width:auto;height:auto;border-radius:4px;box-shadow:0 24px 70px #0009}
+.lightbox-close {display:grid;place-items:center;position:absolute;top:10px;right:10px;padding:0 0 3px;width:44px;height:44px;border:0;border-radius:50%;
+  background:white;color:#17203a;font:400 28px/1 var(--body);cursor:pointer;box-shadow:0 4px 16px #0006}
+.lightbox-close:is(:hover,:focus-visible) {background:var(--accent);color:white}
 :is(.scroll-copy,.opening).overflow {--fade-end:18px}
 :is(.scroll-copy,.opening).continued {--fade-start:14px}
 :is(.scroll-copy,.opening):is(.overflow,.continued):not(:focus-within) {
@@ -177,22 +180,22 @@
 .fitted .research {grid-template-columns:39% minmax(0,1fr)}
 .fitted .chart {padding:10px 5%;align-items:center;min-height:0}
 .fitted .chart canvas,.fitted .overview canvas {
-  width:min(100%,max(90px,calc((100cqh - 85px)*1.5)));margin-inline:auto;flex:none
+  width:min(100%,max(90px,calc((calc(100*var(--ch)) - 85px)*1.5)));margin-inline:auto;flex:none
 }
 .fitted .chart figcaption {width:100%;margin-top:10px;padding-top:8px;font-size:13px;gap:4px 10px;flex-wrap:wrap}
-.fitted .research-copy {padding:clamp(10px,4cqh,32px) 3cqw;min-width:0}
-.fitted :is(.instrument-title,.slide-label) {font-size:clamp(12px,1.8cqw,15px);gap:8px;letter-spacing:.025em}
+.fitted .research-copy {padding:clamp(10px,calc(4*var(--ch)),32px) calc(3*var(--cw));min-width:0}
+.fitted :is(.instrument-title,.slide-label) {font-size:clamp(12px,calc(1.8*var(--cw)),15px);gap:8px;letter-spacing:.025em}
 .fitted :is(.instrument-title,.slide-label) span {flex:none}
-.fitted .instrument-title {margin-bottom:clamp(8px,2.4cqh,18px)}
-.fitted :is(.scroll-copy,.opening p) {font:clamp(16px,1.9cqw,19px)/1.44 var(--body);overflow-wrap:anywhere}
-.fitted .scroll-copy h3 {font-size:clamp(25px,3.8cqw,40px);margin-bottom:10px}
-.fitted :is(.scroll-copy .subheading,.btn-thesis,.aside-link) {font-size:clamp(15px,1.75cqw,17px);margin-bottom:10px}
+.fitted .instrument-title {margin-bottom:clamp(8px,calc(2.4*var(--ch)),18px)}
+.fitted :is(.scroll-copy,.opening p) {font:clamp(16px,calc(1.9*var(--cw)),19px)/1.44 var(--body);overflow-wrap:anywhere}
+.fitted .scroll-copy h3 {font-size:clamp(25px,calc(3.8*var(--cw)),40px);margin-bottom:10px}
+.fitted :is(.scroll-copy .subheading,.btn-thesis,.aside-link) {font-size:clamp(15px,calc(1.75*var(--cw)),17px);margin-bottom:10px}
 .fitted :is(.btn-thesis,.aside-link) {display:inline-block;margin-bottom:0;padding:4px 0}
 .fitted :is(.opening,.scroll-copy) a:focus-visible {outline-offset:-1px}
-.fitted .slide {padding:clamp(9px,4cqh,30px) 4cqw}
-.fitted .overview {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:3cqw}
+.fitted .slide {padding:clamp(9px,calc(4*var(--ch)),30px) calc(4*var(--cw))}
+.fitted .overview {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:calc(3*var(--cw))}
 .fitted .opening {overflow-wrap:anywhere;padding-block:2px}
-.fitted .overview h2 {font-size:clamp(30px,5cqw,52px);margin-bottom:.4em}
+.fitted .overview h2 {font-size:clamp(30px,calc(5*var(--cw)),52px);margin-bottom:.4em}
 .fitted .overview small {font-size:13px;margin-bottom:10px}
 .fitted .overview p {margin-bottom:14px}
 .fitted .overview .topics {gap:4px}
@@ -200,12 +203,14 @@
 .fitted .overview :is(.plot,figure) {margin:0;min-width:0}
 .fitted .overview .plot {width:fit-content;margin-inline:auto;max-width:100%}
 .fitted .overview .plot output {font-size:14px;bottom:0}
-.fitted .overview figure img {max-height:80cqh;object-fit:contain}
-.fitted .reference {gap:clamp(6px,2cqh,18px)}
-.fitted .slide-label {padding-bottom:clamp(5px,1.6cqh,12px);border-width:1px}
-.fitted .slide-body {grid-template-columns:minmax(0,1fr) 30%;grid-template-rows:minmax(0,1fr);gap:3cqw}
+.fitted .overview figure img {max-height:calc(80*var(--ch));object-fit:contain}
+.overview:has(figure) {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.stacked .overview:has(figure) {grid-template-columns:100%}
+.fitted .reference {gap:clamp(6px,calc(2*var(--ch)),18px)}
+.fitted .slide-label {padding-bottom:clamp(5px,calc(1.6*var(--ch)),12px);border-width:1px}
+.fitted .slide-body {grid-template-columns:minmax(0,1fr) 30%;grid-template-rows:minmax(0,1fr);gap:calc(3*var(--cw))}
 .fitted .slide-body :is(h4,.date,.subheading) {margin:0 0 8px}
-.fitted .slide-body h4 {font-size:clamp(21px,3cqw,33px);line-height:1.12}
+.fitted .slide-body h4 {font-size:clamp(21px,calc(3*var(--cw)),33px);line-height:1.12}
 .fitted .slide-body .date {font-size:13px}
 .fitted .slide-body article div+div {margin-top:8px}
 .fitted .slide-credit {font-size:11px}
@@ -213,11 +218,11 @@
 .fitted .reference.series-2 {padding-bottom:66px}
 .fitted .series-2 .slide-body {grid-template-columns:minmax(0,1fr) 36%}
 .fitted .talk-atlas canvas {
-  right:4cqw;top:calc(50% - 10px);translate:0 -50%;
-  width:min(33cqw,calc((100cqh - 124px)*4/3))
+  right:calc(4*var(--cw));top:calc(50% - 10px);translate:0 -50%;
+  width:min(calc(33*var(--cw)),calc((calc(100*var(--ch)) - 124px)*4/3))
 }
 .fitted .talk-years {
-  bottom:5px;left:4cqw;right:4cqw;overflow-x:auto;overscroll-behavior-x:contain;
+  bottom:5px;left:calc(4*var(--cw));right:calc(4*var(--cw));overflow-x:auto;overscroll-behavior-x:contain;
   background:none;scrollbar-width:thin;
   mask-image:linear-gradient(to right,transparent,black var(--left,0px),black calc(100% - var(--right,0px)),transparent)
 }
@@ -231,54 +236,55 @@
 .fitted .talk-years a:is(:hover,:focus-visible,[aria-current]):before {width:11px;height:11px;box-shadow:0 0 0 2px #ed5428}
 
 .tour #world.fitted .chapter {padding:20px 4vw;grid-template-columns:39% 57%}
-.tour #world.fitted .plate {padding:clamp(12px,2cqw,24px)}
-.fitted .plate h2 {font-size:clamp(22px,3.6cqw,40px);overflow-wrap:anywhere}
-.fitted .plate canvas {margin:12px auto;width:min(100%,47cqh)}
+.tour #world.fitted .plate {padding:clamp(12px,calc(2*var(--cw)),24px)}
+.fitted .plate h2 {font-size:clamp(22px,calc(3.6*var(--cw)),40px);overflow-wrap:anywhere}
+.fitted .plate canvas {margin:12px auto;width:min(100%,calc(47*var(--ch)))}
 .fitted .plate small,.fitted .catalog-label {font-size:13px;margin-bottom:10px}
 .fitted .plate .legend {font-size:12px;padding-top:6px;flex-wrap:wrap}
-.tour #world.fitted .content .volume>summary {height:clamp(42px,15cqh,78px);padding:4px 0}
-.tour #world.fitted .content .volume>summary b {font-size:clamp(16px,2.35cqw,21px)}
+.tour #world.fitted .content .volume>summary {height:clamp(42px,calc(15*var(--ch)),78px);padding:4px 0}
+.tour #world.fitted .content .volume>summary b {font-size:clamp(16px,calc(2.35*var(--cw)),21px)}
 .fitted .volume>summary span {font-size:13px}
 
 /* Stack artwork and text on tall screens. Only the text travels while reading. */
 .stacked .research {grid-template-columns:100%;grid-template-rows:35% minmax(0,1fr)}
 .stacked .chart {padding:8px 5%}
-.stacked .chart canvas {width:min(100%,calc((35cqh - 63px)*1.5))}
+.stacked .chart canvas {width:min(100%,calc((calc(35*var(--ch)) - 63px)*1.5))}
 .stacked .chart figcaption {font-size:12px;line-height:1.2;margin-top:6px;padding-top:5px}
-.stacked .research-copy {padding:2.4cqh 5cqw}
-.stacked .slide {padding:2.5cqh 5cqw}
-.stacked .overview {grid-template-columns:100%;grid-template-rows:30% minmax(0,1fr);gap:2cqh}
+.stacked .research-copy {padding:calc(2.4*var(--ch)) calc(5*var(--cw))}
+.stacked .slide {padding:calc(2.5*var(--ch)) calc(5*var(--cw))}
+.stacked .overview {grid-template-columns:100%;grid-template-rows:30% minmax(0,1fr);gap:calc(2*var(--ch))}
 .stacked .overview :is(figure,.plot) {grid-row:1}
-.stacked .overview figure img {max-height:27cqh}
-.stacked .overview canvas {width:min(90cqw,41cqh)}
+.stacked .overview figure img {max-height:calc(27*var(--ch))}
+.stacked .overview canvas {width:min(calc(90*var(--cw)),calc(41*var(--ch)))}
 .stacked .overview .topics a {font-size:15px}
-.stacked .slide-body {grid-template-columns:100%;grid-template-rows:minmax(0,27%) minmax(0,1fr);gap:2cqh}
+.stacked .slide-body {grid-template-columns:100%;grid-template-rows:minmax(0,27%) minmax(0,1fr);gap:calc(2*var(--ch))}
+.stacked .slide-credit {display:none}
 .stacked .publication-art {grid-row:1;width:auto;height:100%;max-width:100%;justify-self:center}
 .stacked .series-2 .slide-label {height:40px;padding-bottom:5px;align-items:center}
-.stacked .series-2 .slide-body {grid-template-columns:100%;grid-template-rows:minmax(0,1fr);padding-top:calc(28.5cqh + 14px)}
-.stacked .talk-atlas canvas {top:calc(4.5cqh + 40px);right:50%;translate:50% 0;width:min(88cqw,38cqh)}
+.stacked .series-2 .slide-body {grid-template-columns:100%;grid-template-rows:minmax(0,1fr);padding-top:calc(calc(28.5*var(--ch)) + 14px)}
+.stacked .talk-atlas canvas {top:calc(calc(4.5*var(--ch)) + 40px);right:50%;translate:50% 0;width:min(calc(88*var(--cw)),calc(38*var(--ch)))}
 .tour #world.fitted.stacked .chapter {grid-template-columns:100%;padding:24px 4vw;gap:2vh}
-.stacked .plate canvas {width:min(100%,28cqh)}
-.tour #world.stacked .content .volume>summary {height:clamp(46px,8cqh,66px)}
+.stacked .plate canvas {width:min(100%,calc(28*var(--ch)))}
+.tour #world.stacked .content .volume>summary {height:clamp(46px,calc(8*var(--ch)),66px)}
 
 @media (max-height:520px) and (orientation:landscape) {
-  .fitted .slide {padding-inline:3cqw}
+  .fitted .slide {padding-inline:calc(3*var(--cw))}
   .fitted :is(.opening p,.scroll-copy) {font-size:15px;line-height:1.36}
   .fitted .chart figcaption {font-size:12px}
   .fitted .overview h2 {font-size:26px}
   .fitted .slide-credit {font-size:10px}
   .fitted .reference.series-2 {padding-bottom:58px}
-  .fitted .talk-atlas canvas {right:19%;translate:50% -50%;width:min(33cqw,calc((100cqh - 104px)*4/3))}
+  .fitted .talk-atlas canvas {right:19%;translate:50% -50%;width:min(calc(33*var(--cw)),calc((calc(100*var(--ch)) - 104px)*4/3))}
   .fitted .plate small,.fitted .catalog-label {font-size:12px;margin-bottom:6px}
-  .fitted .plate canvas {width:min(100%,43cqh);margin:4px auto}
+  .fitted .plate canvas {width:min(100%,calc(43*var(--ch)));margin:4px auto}
   .fitted .plate h2 {font-size:22px}
-  .tour #world.fitted .content .volume>summary {height:17cqh}
+  .tour #world.fitted .content .volume>summary {height:calc(17*var(--ch))}
 }
 @container (max-height:190px) {
   .fitted .reference {padding-block:5px;gap:4px}
   .fitted .slide-label {font-size:11px;padding-bottom:3px}
   .fitted .reference.series-2 {padding-bottom:48px}
-  .fitted .talk-atlas canvas {width:calc((100cqh - 78px)*4/3)}
+  .fitted .talk-atlas canvas {width:calc((calc(100*var(--ch)) - 78px)*4/3)}
   .fitted .talk-years {bottom:2px}
   .fitted .talk-years>div {padding-bottom:14px}
   .fitted .talk-years>div:before {top:13px}
@@ -288,7 +294,7 @@
 
 /* A rigid page block, an outward-facing spine and a cover hinged on its left edge. */
 #reader {
-  position:fixed;inset:var(--bar) 0 0;z-index:5;pointer-events:none;
+  position:fixed;inset:var(--bar) 0 auto;height:var(--stage,calc(100% - var(--bar)));z-index:5;pointer-events:none;
   background:rgb(12 18 29 / var(--shade,0));color:var(--text);
 }
 #reader:not([inert]) {pointer-events:auto}
@@ -313,7 +319,7 @@
   backface-visibility:hidden;font-size:calc(var(--d)*.3);
 }
 @media print {
-  .tour #aisle,.tour .hero,.tour #reader,.visit-note {display:none}
+  .tour #aisle,.tour .hero,.tour #reader,.lightbox {display:none}
 }
 
 

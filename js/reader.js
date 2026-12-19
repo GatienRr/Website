@@ -9,7 +9,7 @@ function createReader(books) {
   const right=box.querySelector('.pages .printed');
   const spine=box.querySelector('.spine');
   const controls=box.querySelector('.reader-tools');
-  let current=null, w, h, thick, origin, stacked;
+  let current=null, w, h, thick, origin, stacked, shelfX, shelfY;
   for(const book of books){
     const print=new Image();
     print.alt='';
@@ -133,6 +133,9 @@ function createReader(books) {
     box.hidden=false;
     const summary=book.node.querySelector('summary');
     origin=summary.getBoundingClientRect();
+    // Measure once per book. Reading these on every frame forces a layout.
+    shelfX=origin.left+origin.width*.5-document.documentElement.clientWidth*.5;
+    shelfY=origin.top-box.getBoundingClientRect().top-rig.offsetTop;
     const style=getComputedStyle(book.node);
     for(const key of ['--cloth','--type','--art'])box.style.setProperty(key,style.getPropertyValue(key));
     spine.replaceChildren(...summary.cloneNode(true).childNodes);
@@ -156,12 +159,11 @@ function createReader(books) {
   }
   function draw(book,phase,pan=0) {
     select(book);
-    // Spend the middle half of the travel facing the reader, in both directions.
+    // Show the cover for a good third of the travel, in both directions.
     const turn=smoothRange(phase,.025,.22);
     const reach=smoothRange(phase,0,.25);
-    const opening=smoothRange(phase,.78,1);
-    const dx=origin.left+origin.width*.5-document.documentElement.clientWidth*.5;
-    const dy=origin.top-box.getBoundingClientRect().top-rig.offsetTop;
+    const opening=smoothRange(phase,.6,1);
+    const dx=shelfX,dy=shelfY;
     const x=dx*(1-reach);
     // Centre the binding vertically before the corners reach their full span.
     const y=dy*(1-smoothRange(phase,0,.21))+opening*book.extra*(.5-pan);
@@ -178,7 +180,7 @@ function createReader(books) {
     rig.style.transform='translate('+x+'px,'+y+'px) perspective('+Math.max(2950,w*6)+'px) '+
       rotation+' scale3d('+sy+','+sy+','+sz+') translate'+(stacked?'Y':'X')+'('+offset+'px)';
     hinge.style.transform=stacked?'rotateX('+(-180*(1-opening))+'deg)':'rotateY('+(180*(1-opening))+'deg)';
-    box.style.setProperty('--shade',.74*reach);
+    box.style.setProperty('--shade',.84*reach);
     controls.style.opacity=opening;
     box.inert=opening<.97;
   }

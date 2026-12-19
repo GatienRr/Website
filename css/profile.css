@@ -47,19 +47,22 @@ main {position:relative;overflow:clip}
   box-shadow:0 0 0 1px #1111,0 8px 50px #16191d42,4px 0 #eae9e2,6px 0 #e1e2db;
   transform-origin:center bottom;overflow:hidden;
 }
+/* Container units, with sizes supplied by js/library.js where they are missing. */
+:root {--cw:1vw;--ch:1vh}
+@supports (width:1cqw) {:root {--cw:1cqw;--ch:1cqh}}
 .jacket {
   position:relative;height:100%;isolation:isolate;
   display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
   padding:0 8.5% min(13vh,9vw) 10%;container-type:inline-size;
 }
 .imprint {position:absolute;width:52%;height:auto;bottom:-1px;right:-1px;z-index:-1;pointer-events:none}
-.portrait {position:absolute;top:calc(50% - min(6.5vh,4.5vw) - min(44cqw,30vh));right:8.5%;width:min(31cqw,25vh);aspect-ratio:4/5}
+.portrait {position:absolute;top:calc(50% - min(6.5vh,4.5vw) - min(calc(44*var(--cw)),30vh));right:8.5%;width:min(calc(31*var(--cw)),25vh);aspect-ratio:4/5}
 .portrait img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .intro {width:100%}
-.location {gap:7px;margin-bottom:min(4cqw,3vh);color:var(--ink);font-weight:500;letter-spacing:.055em}
+.location {gap:7px;margin-bottom:min(calc(4*var(--cw)),3vh);color:var(--ink);font-weight:500;letter-spacing:.055em}
 .location svg {width:17px}
-h1 {font-size:min(16.6cqw,12.4vh);letter-spacing:-.078em;line-height:.93;margin-left:-.052em}
-.role {font-size:clamp(18px,min(3.6cqw,2.54vh),26px);line-height:1.48;max-width:26em;margin:min(6cqw,4vh) 0 min(4.5cqw,3vh);letter-spacing:-.022em;text-wrap:pretty}
+h1 {font-size:min(calc(16.6*var(--cw)),12.4vh);letter-spacing:-.078em;line-height:.93;margin-left:-.052em}
+.role {font-size:clamp(18px,min(calc(3.6*var(--cw)),2.54vh),26px);line-height:1.48;max-width:26em;margin:min(calc(6*var(--cw)),4vh) 0 min(calc(4.5*var(--cw)),3vh);letter-spacing:-.022em;text-wrap:pretty}
 .role a {text-decoration:none;font-weight:600}
 .role a:hover {text-decoration:underline}
 .contact {gap:22px}
@@ -67,7 +70,7 @@ h1 {font-size:min(16.6cqw,12.4vh);letter-spacing:-.078em;line-height:.93;margin-
 .contact a+a {border-left:1px solid #bdc3cf;padding-left:22px}
 .contact a:hover {color:var(--accent);text-decoration:underline}
 .contact a:last-child svg:last-child {width:15px}
-.explore {position:relative;justify-content:center;gap:22px;background:var(--accent);color:#fff;padding:17px 22px;margin-top:min(7cqw,5.5vh);border-radius:3px;text-decoration:none;font:600 16px/1.35 var(--body);transition:background .3s,transform .3s}
+.explore {position:relative;justify-content:center;gap:22px;background:var(--accent);color:#fff;padding:17px 22px;margin-top:min(calc(7*var(--cw)),5.5vh);border-radius:3px;text-decoration:none;font:600 16px/1.35 var(--body);transition:background .3s,transform .3s}
 .explore:hover {background:#153294;transform:translateY(-3px)}
 .explore svg {transition:translate .25s}
 .explore:hover svg {translate:0 3px}
@@ -164,8 +167,8 @@ footer>a {float:right}
   }
   :root:not(.tour) .portrait {position:static;grid-area:1/2;width:100%;align-self:center}
   :root:not(.tour) .intro {display:contents}
-  :root:not(.tour) .location {grid-area:1/1;align-self:start;margin:0;font-size:clamp(10px,3cqw,14px)}
-  :root:not(.tour) h1 {grid-area:1/1;margin-top:clamp(27px,7cqw,38px)}
+  :root:not(.tour) .location {grid-area:1/1;align-self:start;margin:0;font-size:clamp(10px,calc(3*var(--cw)),14px)}
+  :root:not(.tour) h1 {grid-area:1/1;margin-top:clamp(27px,calc(7*var(--cw)),38px)}
   :root:not(.tour) :is(.role,.contact,.explore) {grid-column:1/-1}
   :root:not(.tour) .explore {justify-self:start}
 }

@@ -1,0 +1,29 @@
+# Gatien Ricotier
+
+> Personal site of Gatien Ricotier, CTO at B2A Innovation in Strasbourg, France. He builds AI tools for medical laboratories and researches Bourbaki and the history of mathematics.
+
+The whole site is a single page: https://www.gatienr.com/. Each item below is a direct link to a section of that page.
+
+## Profile
+
+- [About](https://www.gatienr.com/#shelf-about): Two disciplines, medical data science and history of mathematics, joined by one question: how is knowledge constructed, validated, and spread?
+- [Data science](https://www.gatienr.com/#data): Machine learning on laboratory data (serum protein electrophoresis, bacteriology, hematology), health data infrastructure, regulatory pathway for medical AI.
+- [Health innovation](https://www.gatienr.com/#innovation): B2A Innovation, SynthéSanté (Hacking Health Camp 2025) and S'installer en Santé (two awards at Hacking Health Camp 2026).
+- [History of mathematics](https://www.gatienr.com/#these): PhD on Bourbaki at the University of Strasbourg, Henri Cartan's drafts at the IRMA library, academic positions in France during the 20th century.
+
+## Publications and talks
+
+- [History of mathematics publications](https://www.gatienr.com/#history-publications): Six works, including the PhD thesis and "Jean Leray et Bourbaki" (La Gazette des Mathématiciens, 2021).
+- [Medical biology and data science](https://www.gatienr.com/#medical-publications): Five works, including "Development and Validation of a Protein Electrophoresis Classification Algorithm" (JMIR Formative Research, 2026).
+- [Talks in history of mathematics](https://www.gatienr.com/#history-talks): Eighteen talks and events from 2016 to 2026.
+
+## Full texts
+
+- [PhD thesis](https://theses.hal.science/tel-03434735v2): Projets collectifs et personnels autour de Bourbaki dans les années 1930 à 1950 (University of Strasbourg, 2021).
+- [Jean Leray et Bourbaki](https://smf.emath.fr/system/files/filepdf/G167-BD.pdf): La Gazette des Mathématiciens, Société Mathématique de France, 2021.
+- [Protein electrophoresis classification algorithm](https://formative.jmir.org/2026/1/e83124): JMIR Formative Research, 2026.
+
+## Contact
+
+- Email: gatien@gatienr.com
+- [LinkedIn](https://www.linkedin.com/in/gatien-ricotier-4468771b8/)

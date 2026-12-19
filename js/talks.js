@@ -27,6 +27,7 @@ function mountTalkAtlas(screen,events){
   const canvas=document.createElement('canvas');
   canvas.width=1280;
   canvas.height=960;
+  let density=2,shownWidth=null;
   canvas.setAttribute('role','img');
   const c=canvas.getContext('2d',{alpha:false});
   const axis=document.createElement('nav');
@@ -58,7 +59,22 @@ function mountTalkAtlas(screen,events){
 
   // Cache projected rings and their bounds. During a pan only paint
   // polygons that intersect the map window.
-  let land;
+  // The outlines are only needed on stage: fetch them after the first paint.
+  let land,outlines=typeof talkLand!=='undefined';
+  if(!outlines){
+    const fetchLand=()=>{
+      const script=document.createElement('script');
+      script.src='js/land.js';
+      script.onload=()=>{
+        outlines=true;
+        previous=-1;
+        if(shown)drawTalks(...shown);
+      };
+      document.head.append(script);
+    };
+    if(document.readyState==='complete')fetchLand();
+    else addEventListener('load',fetchLand,{once:true});
+  }
   function projectLand(){
     return talkLand.map(ring=>{
       const path=new Path2D();
@@ -80,8 +96,8 @@ function mountTalkAtlas(screen,events){
     c.beginPath();c.arc(x,y,r,0,tau);c.fill();
   }
   function paint(x,y,scale,focus,opacity,labelScale){
-    land??=projectLand();
-    c.setTransform(2,0,0,2,0,0);
+    if(outlines)land??=projectLand();
+    c.setTransform(density,0,0,density,0,0);
     c.fillStyle='#dbeaf4';
     c.fillRect(0,0,640,480);
     c.save();
@@ -91,7 +107,7 @@ function mountTalkAtlas(screen,events){
     c.lineWidth=1.2/scale;
     c.lineJoin='round';
     c.strokeStyle='#8ba6bb';
-    for(const shape of land){
+    for(const shape of land||[]){
       if(shape.west>x+320/scale || shape.east<x-320/scale ||
          shape.north>y+240/scale || shape.south<y-240/scale)continue;
       c.fillStyle=shape.contains.includes(focus)?'#ffebd9':'#fffdf7';
@@ -129,7 +145,8 @@ function mountTalkAtlas(screen,events){
     const width=Math.max(c.measureText(focus.name).width+44,170);
     c.fillStyle='#172c49';
     c.beginPath();
-    c.roundRect(u-width/2,v-124,width,87,7);
+    if(c.roundRect)c.roundRect(u-width/2,v-124,width,87,7);
+    else c.rect(u-width/2,v-124,width,87);
     c.moveTo(u-10,v-38);c.lineTo(u,v-27);c.lineTo(u+10,v-38);
     c.fill();
     c.fillStyle='white';
@@ -140,8 +157,9 @@ function mountTalkAtlas(screen,events){
     c.restore();
   }
 
-  let previous=-1,previousPhase,previousWidth,selected;
-  return function drawTalks(item,y){
+  let previous=-1,previousPhase,previousWidth,selected,shown;
+  function drawTalks(item,y){
+    shown=[item,y];
     if(!item.city){
       atlas.hidden=true;
       return;
@@ -149,7 +167,17 @@ function mountTalkAtlas(screen,events){
     atlas.hidden=false;
     const i=events.indexOf(item);
     const t=smoothRange(y,item.start,item.face);
-    const width=canvas.clientWidth;
+    if(shownWidth===null){
+      shownWidth=canvas.clientWidth;
+      // A phone shows the map at a third of the size of the large screen.
+      const k=shownWidth<400?Math.min(2,Math.max(1,Math.ceil(shownWidth*Math.min(devicePixelRatio,2)/160)/4)):2;
+      if(k!==density){
+        density=k;
+        canvas.width=640*k;
+        canvas.height=480*k;
+      }
+    }
+    const width=shownWidth;
     if(i===previous && t===previousPhase && width===previousWidth)return;
     const index=i && t<.5?i-1:i;
     if(index!==selected || width!==previousWidth){
@@ -174,5 +202,7 @@ function mountTalkAtlas(screen,events){
     const zoom=mix(a.scale,b.scale)/(1+Math.min(3,span*.04)*sin(PI*t)**2);
     paint(mix(a.x,b.x),mix(a.y,b.y),i?zoom:b.scale*(.68+.32*t),
       focus,a===b?1:smoothRange(Math.abs(t-.5),.04,.34),Math.min(2,Math.max(1,305/width)));
-  };
+  }
+  drawTalks.resized=()=>{shownWidth=null;previous=-1;};
+  return drawTalks;
 }

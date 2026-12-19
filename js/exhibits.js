@@ -30,12 +30,10 @@ function mountExhibits(world,stage){
   const caption=element('div','caption-rail');
   caption.id=about.id;
   stage.append(caption);
-  const cues=['←  In the lab','In the archives  →','←  A shared question','←  Data science'];
   for(const item of about.items){
     const panel=pane(item,'story');
     const title=element('h3','',item.short);
-    const cue=element('div','cue',cues[item.local]);
-    panel.append(title,item.node.querySelector('p'),cue);
+    panel.append(title,item.node.querySelector('p'));
     caption.append(panel);
   }
 
@@ -67,10 +65,32 @@ function mountExhibits(world,stage){
     text.append(item.node.querySelector('article'));
     const img=item.node.querySelector('details img');
     if(img){
-      const link=element('a','aside-link','Data everywhere ↗');
+      // Show the picture over the tour. The link still opens it on its own
+      // with a modified click.
+      const link=element('a','aside-link','Data everywhere');
       link.href=img.getAttribute('src');
-      link.target='_blank';
-      link.rel='noopener';
+      const box=element('dialog','lightbox');
+      box.setAttribute('aria-label',link.textContent);
+      const close=element('button','lightbox-close','×');
+      close.type='button';
+      close.setAttribute('aria-label','Close');
+      const picture=new Image();
+      picture.src=link.href;
+      picture.alt=img.alt;
+      picture.width=img.width;
+      picture.height=img.height;
+      box.append(close,picture);
+      document.body.append(box);
+      link.addEventListener('click',event=>{
+        if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!box.showModal)return;
+        event.preventDefault();
+        box.showModal();
+      });
+      // A click on the backdrop lands on the dialog itself.
+      box.addEventListener('click',event=>{
+        if(event.target!==picture)box.close();
+      });
+      addEventListener('scroll',()=>{if(box.open)box.close();},{passive:true});
       text.append(link);
     }
     copy.append(heading,text);
@@ -147,7 +167,7 @@ function mountExhibits(world,stage){
         item.city=article.dataset.city;
         item.year=date.dateTime.slice(0,4);
         const title=item.short.replace(' · '+item.city,'');
-        item.short=item.city+' · '+date.textContent+' — '+title;
+        item.short=item.city+' · '+date.textContent+' · '+title;
       }else{
         const illustration=item.node.querySelector('.publication-art');
         if(illustration)body.append(illustration);

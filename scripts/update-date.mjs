@@ -44,6 +44,15 @@ function update() {
   const result = html.replace(modified, '"dateModified": "' + day + '"')
     .replace(footer, '<time id="site-updated" datetime="' + day.slice(0, 7) +
       '" data-revision="' + current + '">' + label + '</time>');
+  // Keep the sitemap on the same day as the page metadata.
+  const map = join(root, 'sitemap.xml');
+  const listed = readFileSync(map, 'utf8');
+  const dated = listed.replace(/<lastmod>[^<]*<\/lastmod>/, '<lastmod>' + day + '</lastmod>');
+  if (dated !== listed) {
+    if (process.argv.includes('--check')) throw new Error('Run node scripts/update-date.mjs');
+    writeFileSync(map, dated);
+    console.log('Updated sitemap.xml:', day);
+  }
   if (result === html) return console.log('Up to date:', day);
   if (process.argv.includes('--check')) throw new Error('Run node scripts/update-date.mjs');
   writeFileSync(page, result);
